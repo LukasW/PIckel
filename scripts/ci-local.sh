@@ -54,7 +54,7 @@ for run in $(gh api "repos/$repo/actions/runs?head_sha=$sha&per_page=50" --jq '.
   done <<<"$jobs"
 done
 [ -z "$running" ] || die "CI läuft gerade für $sha; abwarten:"$'\n'"$running"
-[ -z "$ran_red" ] || die "CI ist für $sha gelaufen und rot; Fehler beheben (/flow-fix-build), nicht lokal überstimmen:"$'\n'"$ran_red"
+[ -z "$ran_red" ] || die "CI ist für $sha gelaufen und rot; Fehler beheben, nicht lokal überstimmen:"$'\n'"$ran_red"
 
 # --- Prüfungen ------------------------------------------------------------------------------------------------------
 step() {
@@ -70,7 +70,7 @@ step() {
   fi
 }
 
-# Risiko-Pfade: wie in CI das Label setzen, damit /flow-ship die Freigabe einholt
+# Risiko-Pfade: wie in CI das Label setzen, damit ein Mensch den PR vor dem Merge prüft
 risky=$(git diff --name-only "origin/$base...HEAD" | grep -E "$risk_paths" || true)
 if [ -n "$risky" ]; then
   echo "Risiko-Pfade geändert:"; printf '  %s\n' $risky
@@ -83,14 +83,7 @@ fi
 
 step secrets scripts/gitleaks.sh git --redact --no-banner --log-opts="origin/$base..HEAD" .
 
-# Das Label zum Übersteuern setzt nur ein Mensch; es gilt hier wie im CI-Job «Spec-Drift»
-override=$(printf 'spec-%s' unchanged)
-if jq -e --arg l "$override" '.labels | map(.name) | index($l)' <<<"$pr_json" >/dev/null; then
-  echo "drift        übersteuert mit Label $override"
-else
-  step drift bash .claude/flow/scripts/check-story-drift.sh
-fi
-
+# Das Gate enthält scripts/check-specs.sh und deckt damit auch den Job «Spec-Drift» ab
 # Unit Tests und Integration + Smoke samt Image-Build
 step gate scripts/gate.sh
 

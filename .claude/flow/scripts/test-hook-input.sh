@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prüft die Eingabe und Ausgabe der Hooks in lib.sh für Claude Code und die Copilot CLI (Issue #24, ADR 0007):
 # flow_tool_command, flow_tool_files, flow_deny, flow_hint, dazu check-spelling.sh mit einem Patch, wie ihn Copilot
-# mit dem GPT-Modell als String in tool_input liefert (spec/changes/24-copilot-zweiter-agent/notes.md).
+# mit dem GPT-Modell als String in tool_input liefert (openspec/changes/archive/2026-11-07-24-copilot-zweiter-agent/notes.md).
 # Läuft in scripts/gate.sh und CI.
 set -u
 # Laufen die Tests unter Copilot, ginge dessen Projektordner den gesetzten Wurzeln vor (flow_root)
@@ -213,10 +213,10 @@ expect_registered() {
   fi
 }
 for s in guard-env guard-labels guard-push; do expect_registered preToolUse ".claude/flow/scripts/$s.sh"; done
-for s in .claude/hooks/reviewer-reminder.sh .claude/flow/scripts/check-spelling.sh .claude/flow/scripts/check-test-edit.sh \
+for s in .claude/flow/scripts/check-spelling.sh .claude/flow/scripts/check-test-edit.sh \
   .claude/hooks/adr-index.sh; do expect_registered postToolUse "$s"; done
 n=$(jq '[.hooks.preToolUse[]?, .hooks.postToolUse[]?] | length' "$FLOW_JSON" 2>/dev/null)
-if [ "$n" = 7 ]; then ok "flow.json: genau sieben Registrierungen"; else fail "flow.json" "$n Registrierungen (erwartet 7)"; fi
+if [ "$n" = 6 ]; then ok "flow.json: genau sechs Registrierungen"; else fail "flow.json" "$n Registrierungen (erwartet 6)"; fi
 
 # Die registrierten Befehle, so ausgeführt wie von der interaktiven CLI (eigenes Format, COPILOT_PROJECT_DIR, ohne
 # CLAUDE_PROJECT_DIR): Lesen von README geht überall durch, ein Push auf main lehnt guard-push ab
@@ -347,25 +347,6 @@ o=$(printf '%s' "$(copilot_patch "$patch_clean")" | CLAUDE_PROJECT_DIR="$tmp" TM
 if [ "$code" = 0 ] && [ -z "$o" ]; then ok "adr-index: Patch ohne ADR bleibt still"
 else fail "adr-index: Patch ohne ADR" "Exit $code, stdout «$o»"; fi
 
-# --- reviewer-reminder.sh: additionalContext auch auf oberster Ebene (Copilot) -----------------------------------------
-REMINDER="$root/.claude/hooks/reviewer-reminder.sh"
-sid="hookinput-$$"
-o=$(printf '%s' "$(jq -cn --arg s "$sid" --arg f "$root/src/test/resources/features/x.feature" \
-  '{session_id:$s,tool_name:"Edit",tool_input:("*** Begin Patch\n*** Update File: " + $f + "\n*** End Patch\n")}')" \
-  | CLAUDE_PROJECT_DIR="$root" TMPDIR="$tmp" bash "$REMINDER" 2>/dev/null); code=$?
-if [ "$code" = 0 ] && [ -n "$o" ] && printf '%s' "$o" | jq -e '(.additionalContext | contains("bdd-cucumber-author")) and (.hookSpecificOutput.additionalContext == .additionalContext)' >/dev/null 2>&1; then
-  ok "reviewer-reminder: Patch-Eingabe, Hinweis in additionalContext und hookSpecificOutput"
-else fail "reviewer-reminder" "Exit $code, stdout «$o»"; fi
-
-# Patch mit zwei Dateien: jede zählt, auch wenn die alphabetisch erste keine Review-Regel trifft
-sid2="hookinput2-$$"
-o=$(printf '%s' "$(jq -cn --arg s "$sid2" --arg a "$root/docs/arc42.md" --arg j "$root/src/main/java/ch/grudligstrasse/pickel/domain/model/X.java" \
-  '{session_id:$s,tool_name:"Edit",tool_input:("*** Begin Patch\n*** Update File: " + $j + "\n*** Update File: " + $a + "\n*** End Patch\n")}')" \
-  | CLAUDE_PROJECT_DIR="$root" TMPDIR="$tmp" bash "$REMINDER" 2>/dev/null); code=$?
-if [ "$code" = 0 ] && [ -n "$o" ] && printf '%s' "$o" | jq -e '.additionalContext | contains("hexagonal-reviewer")' >/dev/null 2>&1; then
-  ok "reviewer-reminder: Java-Datei als eine von zwei Dateien eines Patches wird erkannt"
-else fail "reviewer-reminder: Patch mit zwei Dateien" "Exit $code, stdout «$o»"; fi
-
 # --- Hinweis-Hooks im eigenen Format der Copilot CLI (.github/hooks/flow.json, Plan #24 «Nachtrag») ------------------
 # postToolUse wie gemessen: toolCallId, toolName, toolArgs, toolResult. Die Hinweis-Hooks reagieren nur auf
 # Edit|Write|MultiEdit|NotebookEdit (nach der Übersetzung: edit, create, apply_patch), nicht auf view.
@@ -443,24 +424,6 @@ o=$(printf '%s' "$(own_post view "$(jq -cn --arg f "$tmp/docs/adr/0099-test.md" 
   | CLAUDE_PROJECT_DIR="$tmp" TMPDIR="$(mktemp -d "$tmp/state.XXXXXX")" bash "$ADR_HOOK" 2>/dev/null); code=$?
 if [ "$code" = 0 ] && [ -z "$o" ]; then ok "adr-index: eigenes Format, view auf eine ADR bleibt still"
 else fail "adr-index: eigenes Format, view" "Exit $code, stdout «$o» (erwartet Exit 0, keine Ausgabe)"; fi
-
-# reviewer-reminder im eigenen Format: apply_patch auf eine Feature-Datei erinnert, Lesen einer Java-Datei nicht
-o=$(printf '%s' "$(jq -cn --arg s "own-rr-$$" --arg f "$root/src/test/resources/features/y.feature" \
-  '{sessionId:$s,timestamp:1793955600000,cwd:"/w",toolCallId:"rr_1",toolName:"apply_patch",toolArgs:("*** Begin Patch\n*** Update File: " + $f + "\n*** End Patch\n"),toolResult:{resultType:"success",textResultForLlm:"ok"}}')" \
-  | CLAUDE_PROJECT_DIR="$root" TMPDIR="$tmp" bash "$REMINDER" 2>/dev/null); code=$?
-if [ "$code" = 0 ] && [ -n "$o" ] && printf '%s' "$o" | jq -e '.additionalContext | contains("bdd-cucumber-author")' >/dev/null 2>&1; then
-  ok "reviewer-reminder: eigenes Format, apply_patch auf eine Feature-Datei erinnert"
-else fail "reviewer-reminder: eigenes Format, apply_patch" "Exit $code, stdout «$o»"; fi
-o=$(printf '%s' "$(jq -cn --arg s "own-rr2-$$" --arg f "$root/src/main/java/ch/grudligstrasse/pickel/domain/model/X.java" \
-  '{sessionId:$s,timestamp:1793955600000,cwd:"/w",toolCallId:"rr_2",toolName:"view",toolArgs:{path:$f},toolResult:{resultType:"success",textResultForLlm:"ok"}}')" \
-  | CLAUDE_PROJECT_DIR="$root" TMPDIR="$tmp" bash "$REMINDER" 2>/dev/null); code=$?
-if [ "$code" = 0 ] && [ -z "$o" ]; then ok "reviewer-reminder: eigenes Format, view auf eine Java-Datei bleibt still"
-else fail "reviewer-reminder: eigenes Format, view" "Exit $code, stdout «$o» (erwartet Exit 0, keine Ausgabe)"; fi
-o=$(printf '%s' "$(jq -cn --arg s "claude-rr3-$$" --arg f "$root/src/main/java/ch/grudligstrasse/pickel/domain/model/X.java" \
-  '{session_id:$s,tool_use_id:"toolu_rr3",tool_name:"Read",tool_input:{file_path:$f}}')" \
-  | CLAUDE_PROJECT_DIR="$root" TMPDIR="$tmp" bash "$REMINDER" 2>/dev/null); code=$?
-if [ "$code" = 0 ] && [ -z "$o" ]; then ok "reviewer-reminder: Claude-Format, Read auf eine Java-Datei bleibt still"
-else fail "reviewer-reminder: Claude-Format, Read" "Exit $code, stdout «$o» (erwartet Exit 0, keine Ausgabe)"; fi
 
 # --- flow_shell_segments (Issue #26, Plan «Normalisierung») -----------------------------------------------------------
 # Zeilenfortsetzung entfernen, an ; & | ( ) ` und Umbruch trennen (ein Segment pro Zeile, leere weglassen), dann

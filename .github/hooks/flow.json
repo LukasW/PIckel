@@ -21,11 +21,6 @@
     "postToolUse": [
       {
         "type": "command",
-        "bash": "bash \"${COPILOT_PROJECT_DIR:-.}\"/.claude/hooks/reviewer-reminder.sh",
-        "timeoutSec": 10
-      },
-      {
-        "type": "command",
         "bash": "bash \"${COPILOT_PROJECT_DIR:-.}\"/.claude/flow/scripts/check-spelling.sh",
         "timeoutSec": 10
       },

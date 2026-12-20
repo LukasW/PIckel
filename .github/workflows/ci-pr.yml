@@ -33,7 +33,7 @@ jobs:
         run: scripts/gitleaks.sh git --redact --no-banner --log-opts="$BASE_SHA..$HEAD_SHA" .
 
   # Pfade mit hohem Risiko (Schema, Pipeline, Agenten-Konfiguration, Abhängigkeiten) bekommen das Label
-  # needs-human-review. /flow-ship merged solche PRs nie ohne ausdrückliche Freigabe, der Nachtlauf gar nicht.
+  # needs-human-review. Solche PRs merged nur ein Mensch nach dem Review.
   risk-paths:
     name: Risiko-Pfade
     runs-on: ubuntu-latest
@@ -61,23 +61,21 @@ jobs:
             gh pr edit "$PR" --add-label needs-human-review
           fi
 
-  # Code ohne nachgeführte Story, nicht eingepflegtes Delta oder Szenarien, die nicht zur .feature-Datei passen:
-  # rot. Nur ein Mensch übersteuert mit dem Label spec-unchanged.
+  # Specs und offene Changes gegen das OpenSpec-Format prüfen. Der Name bleibt, weil ihn die Branch Protection als
+  # Pflicht-Check verlangt (ADR 0008).
   spec-drift:
     name: Spec-Drift
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          fetch-depth: 0
+          node-version-file: '.nvmrc'
 
-      - name: Story, Delta und Features gegen den Code prüfen
-        if: ${{ !contains(github.event.pull_request.labels.*.name, 'spec-unchanged') }}
-        run: bash .claude/flow/scripts/check-story-drift.sh
-
-      - name: Übersteuert mit Label spec-unchanged
-        if: ${{ contains(github.event.pull_request.labels.*.name, 'spec-unchanged') }}
-        run: echo "Spec-Drift-Prüfung durch Label spec-unchanged übersteuert."
+      - name: OpenSpec validieren
+        run: bash scripts/check-specs.sh
 
   test-unit:
     name: Unit Tests
@@ -118,7 +116,6 @@ jobs:
           bash .claude/flow/scripts/test-guard-push.sh
           bash .claude/flow/scripts/test-guard-env.sh
           bash .claude/flow/scripts/test-hook-input.sh
-          bash .claude/flow/scripts/test-issue-cost.sh
 
       - name: Bekannte Schwachstellen in npm-Abhängigkeiten (Laufzeit, ab high)
         working-directory: src/main/webapp

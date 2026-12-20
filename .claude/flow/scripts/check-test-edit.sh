@@ -12,7 +12,7 @@
 #     solche, die per Bash geändert oder gelöscht wurden. Exit 1, wenn es etwas zu begründen gibt
 #
 # Eine Meldung heisst nicht, dass die Änderung falsch ist: Sie verlangt eine Begründung im Handoff
-# (`/flow-implement` Schritt 12), oder der Code wird geändert statt des Tests.
+# oder der Code wird geändert statt des Tests.
 set -u
 . "$(dirname "$0")/lib.sh"
 
@@ -137,4 +137,4 @@ fi
 flow_hint "Bestehender Test abgeschwächt (Vergleich mit der Abzweigung von $main_branch):
 $findings
 Ändert sich die Spezifikation, zuerst die Story-Datei; sonst den Code ändern statt den Test.
-Bleibt die Änderung, im Handoff begründen (/flow-implement Schritt 12)."
+Bleibt die Änderung, in der Antwort begründen."

@@ -6,7 +6,7 @@ context: |
   All artifacts must be written in Deutsch (Schweiz): ss statt Eszett, Du-Form für Texte der Oberfläche.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
   SAFe-Begriffe (Program Increment, ART, Feature, PI Objective) bleiben englisch.
-  Begriffe und bisheriges Verhalten stehen in spec/ (Stand vor OpenSpec, nur lesen).
+  Fachbegriffe, MVP-Umfang und Releases stehen in docs/produkt.md.
 
 rules:
   design:
