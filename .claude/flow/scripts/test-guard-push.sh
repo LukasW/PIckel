@@ -111,7 +111,7 @@ t 2 'git -C . -c a=b --no-pager push origin HEAD:main'
 t 2 'sh -c "git push origin main"'
 # Bewusster Fehlalarm (Entscheid 4, fail closed): Text in Anführungszeichen gilt als Befehl; Ausweg git commit -F
 t 2 'git commit -m "push origin main"'
-# Erlaubt: Push aus dem Devcontainer mit gh als Credential-Helper, globale Option ohne Push, Glob mit Ziel ausserhalb
+# Erlaubt: Push mit gh als Credential-Helper, globale Option ohne Push, Glob mit Ziel ausserhalb
 # von main
 t 0 "git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push -u origin feature/x"
 t 0 'git --no-pager log'

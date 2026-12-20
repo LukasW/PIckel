@@ -25,7 +25,7 @@ Die Adresse merkt sich die Folie (`flow.html#12`), ein Neuladen bleibt also auf 
 
 - Jede Folie ist ein `<section class="slide">`, die Sprechernotizen stehen im `<aside class="notes">` darin.
   Fusszeile und Seitenzahl setzt das Script am Ende der Datei
-- Die Fakten stammen aus `CLAUDE.md`, `claude-guide.md`, `.claude/flow.md`, `.claude/settings.json`, `.devcontainer/`,
+- Die Fakten stammen aus `CLAUDE.md`, `claude-guide.md`, `.claude/flow.md`, `.claude/settings.json`, `README.md`,
   `spec/fachliche-spezifikation.md`, `spec/user-stories/` (Stand der Releases), `docs/adr/` und
   `.agents/skills/flow-implement/SKILL.md`. Ändert sich der Ablauf oder der fachliche Stand dort, die Folien
   nachführen

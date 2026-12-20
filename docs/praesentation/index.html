@@ -235,7 +235,7 @@
     <div class="row"><span class="n">01</span><div><div class="t">Wie ich die Zukunft sehe</div><div class="d">Spec Driven, Dark Factory mit Human in the Loop</div></div><span class="p">S. 03</span></div>
     <div class="row"><span class="n">02</span><div><div class="t">Schritt 1: Spec Driven</div><div class="d">Spezifikation im Repository, Change-Ordner, Gherkin</div></div><span class="p">S. 04</span></div>
     <div class="row"><span class="n">03</span><div><div class="t">Zum Üben</div><div class="d">Eigenes Harness, PIckel als Möglichkeit, Einrichtung</div></div><span class="p">S. 10</span></div>
-    <div class="row"><span class="n">04</span><div><div class="t">AI Champions</div><div class="d">Eure Rolle, Abgrenzung zur AI Factory</div></div><span class="p">S. 17</span></div>
+    <div class="row"><span class="n">04</span><div><div class="t">AI Champions</div><div class="d">Eure Rolle, Abgrenzung zur AI Factory</div></div><span class="p">S. 16</span></div>
   </div>
   <aside class="notes">Erst meine Sicht auf die Zukunft, dann der erste Schritt dorthin. Danach, wie ihr selbst üben könnt, und zum Schluss eure Rolle als Champions. Wie der Flow-Prozess im Detail funktioniert, zeigt eine separate Präsentation.</aside>
 </section>
@@ -392,7 +392,7 @@
       <div class="t" style="font-size:22px;margin-bottom:10px">PIckel als Möglichkeit</div>
       <ul class="b">
         <li>Fertiger Harness zum Ausprobieren und Abschauen</li>
-        <li>Klonen, Devcontainer öffnen, claude-guide.md lesen</li>
+        <li>Klonen, lokal einrichten, claude-guide.md lesen</li>
         <li>Eine eigene kleine Idee mit /flow-task starten</li>
         <li>Ein Werkzeug für das PI Planning, also nahe an unserem Alltag</li>
         <li class="mono" style="font-size:16px">github.com/LukasW/PIckel</li>
@@ -500,39 +500,18 @@
       <li>brew install gitleaks jq</li>
       <li>gh auth login</li>
       <li>cd src/main/webapp &amp;&amp; npm ci</li>
-      <li class="plain">Podman oder Docker für die Dev Services</li>
+      <li class="plain">Java 25, Node aus .nvmrc, Podman oder Docker für die Dev Services</li>
     </ul></div></div>
     <div class="col"><div class="h grey">Prüfen und loslegen</div><div class="m"><ul class="b">
       <li>scripts/gate.sh --fast</li>
       <li>./mvnw quarkus:dev</li>
       <li>claude, dann /flow-task &lt;idee&gt;</li>
-      <li class="plain">Ohne lokale Installation: Devcontainer, nächste Folie</li>
     </ul></div></div>
   </div>
   <aside class="notes">Erst mit core.hooksPath läuft der pre-commit-Hook mit Gitleaks, Prettier und Spotless. Die Claude-Hooks brauchen jq und halten ohne es an, statt still durchzulassen. Node kommt aus .nvmrc, npm in Version 11. Die App läuft danach auf localhost:8080, Swagger UI unter /q/swagger-ui. Vor jedem Push läuft scripts/gate.sh ohne Flag.</aside>
 </section>
 
-<!-- 16 Devcontainer -->
-<section class="slide">
-  <h2>Devcontainer: dieselbe Umgebung für alle</h2>
-  <p class="sub mono">.devcontainer/devcontainer.json und post-create.sh</p>
-  <div class="body fz grid split">
-    <div class="panel">
-      <div class="claim">Ordner öffnen, «Reopen in Container», loslegen.</div>
-      <div class="d">Java, Node, gh und Claude Code in festen Versionen. Der Agent arbeitet in einem Linux-Container statt direkt auf dem Laptop.</div>
-    </div>
-    <div class="items">
-      <div><div class="t">Image und Features</div><div class="d">Debian bookworm, Java 25 (Temurin), Node 24.19, GitHub CLI, Claude Code; VS-Code-Erweiterungen für Java, Quarkus, Angular, Prettier und Claude</div></div>
-      <div><div class="t">docker-outside-of-docker</div><div class="d">Die Dev Services starten PostgreSQL über Docker oder Podman des Hosts, erreichbar über host.docker.internal; Ports 8080 und 4200 werden weitergeleitet</div></div>
-      <div><div class="t">node_modules als Volume</div><div class="d">Keine macOS-Binaries im Linux-Container, und npm ci bleibt schnell</div></div>
-      <div><div class="t">post-create.sh</div><div class="d">jq für die Hooks, core.hooksPath, npm 11 und npm ci, claude install für Updates ohne sudo</div></div>
-    </div>
-  </div>
-  <div class="fazit">Danach einmal gh auth login und claude anmelden. Gitleaks fehlt im Container; der Secret-Scan läuft dann nur in CI.</div>
-  <aside class="notes">Der Devcontainer beantwortet zwei Fragen. Erstens: Bei mir läuft es nicht. Alle haben dieselben Versionen von Java, Node und npm, ohne Homebrew und ohne nvm. Zweitens: Wo darf der Agent arbeiten? Im Container sieht er den Workspace und die Werkzeuge darin, nicht das Home-Verzeichnis des Laptops. Das ist eine zusätzliche Leitplanke, aber keine harte Sandbox: Über docker-outside-of-docker erreicht der Container den Docker des Hosts, und die Anmeldungen bei gh und Claude liegen im Container. Die deny-Regeln und Hooks gelten unverändert. VS Code, JetBrains und GitHub Codespaces lesen dieselbe devcontainer.json; auf der Kommandozeile geht es mit devcontainer up. Gitleaks installiert post-create.sh nicht; der pre-commit-Hook meldet das und lässt den Commit durch, CI prüft trotzdem.</aside>
-</section>
-
-<!-- 17 Kapitel Champions -->
+<!-- 16 Kapitel Champions -->
 <section class="slide chapter green">
   <div class="band"></div>
   <div class="no">04</div>
@@ -541,7 +520,7 @@
   <aside class="notes">Zum Schluss: Was erwarte ich von euch als Champions, und wie grenzt sich das von der AI Factory ab?</aside>
 </section>
 
-<!-- 18 Champions -->
+<!-- 17 Champions -->
 <section class="slide">
   <h2>Wie ich die Champions sehe</h2>
   <p class="sub">Eure Rolle zwischen den Teams und dem neuen Prozess</p>
@@ -554,7 +533,7 @@
   <aside class="notes">Ihr seid nicht Zuschauer, sondern das Bindeglied. Erstens bringt ihr das Wissen in eure Teams. Zweitens treibt ihr den neuen Prozess dort voran, auch gegen den ersten Widerstand, denn am Anfang kostet ein Harness Zeit. Drittens kommt von euch der Input: Was in den Teams nicht funktioniert, fliesst zurück in den Prozess, und ihr helft aktiv mit, ihn zu verbessern.</aside>
 </section>
 
-<!-- 19 AI Factory -->
+<!-- 18 AI Factory -->
 <section class="slide">
   <h2>Abgrenzung zur AI Factory</h2>
   <p class="sub">Zwei Wege zum selben Ziel</p>
@@ -578,7 +557,7 @@
   <aside class="notes">Die AI Factory und die Champions ergänzen sich. Die AI Factory schafft die Grundlage: Sie baut die Infrastruktur auf und zeigt an ersten Applikationen, dass der neue Prozess von Anfang bis Ende trägt. Die Champions arbeiten in den bestehenden Teams und an bestehenden Systemen. Dort entscheidet sich, ob der Prozess in der Breite ankommt.</aside>
 </section>
 
-<!-- 20 Schluss -->
+<!-- 19 Schluss -->
 <section class="slide closing nofooter">
   <div class="band"></div>
   <h2>Fragen?<br>Jetzt ausprobieren.</h2>

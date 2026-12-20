@@ -131,7 +131,8 @@ set -f
 # shellcheck disable=SC2206 # Wörter des normalisierten Befehls
 words=($rest)
 set +f
-for w in "${words[@]}"; do
+# Bash 3.2 (macOS) meldet ein leeres Array unter set -u als «unbound variable», deshalb ${words[@]+…}
+for w in ${words[@]+"${words[@]}"}; do
   case "$w" in
     *[*?[{]*)
       glob_hits_env "${w##*[/=]}" bash && flow_deny "$reason"
