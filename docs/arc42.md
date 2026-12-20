@@ -1,17 +1,19 @@
 # Architekturdokumentation PIckel (arc42)
 
-**Stand:** 2026-11-07 · Walking Skeleton (US-1)
+**Stand:** 2026-12-20 · Release M1
 
 Gliederung nach [arc42](https://arc42.org). Was schon an einem anderen Ort steht, wird hier verlinkt statt kopiert —
 jede Regel hat genau einen Ort:
 
 | Thema | Ort |
 |-------|-----|
-| Fachbegriffe, Datenmodell, REST-API | [`spec/fachliche-spezifikation.md`](../spec/fachliche-spezifikation.md) |
-| Einzelne Änderungen mit Akzeptanzkriterien | [`spec/user-stories/`](../spec/user-stories/), Szenarien unter `src/test/resources/features/` |
+| Fachbegriffe, MVP-Umfang, Releases | [`produkt.md`](produkt.md) |
+| Was das System heute tut | [`openspec/specs/`](../openspec/specs/) |
+| Geplante und abgeschlossene Änderungen | [`openspec/changes/`](../openspec/changes/) |
 | Tech Stack, Schichten, Testpyramide, Code-Regeln, Sprache (gilt für Claude Code und Copilot CLI, ADR 0007) | [`CLAUDE.md`](../CLAUDE.md), [`.claude/rules/`](../.claude/rules/) |
 | Entscheide | [`docs/adr/`](adr/) |
-| Ablauf, Build, Definition of Done | [`.claude/flow.md`](../.claude/flow.md) |
+| Ablauf (OpenSpec) | [`CLAUDE.md`](../CLAUDE.md) → «Arbeitsablauf mit Claude» |
+| Build | [`.claude/flow.md`](../.claude/flow.md) |
 
 ## 1. Einführung und Ziele
 
@@ -23,16 +25,16 @@ Features, verteilt sie auf Teams und Iterationen, macht Abhängigkeiten sichtbar
 Das MVP ersetzt die Klebezettel-Wand im Planning-Raum: Program Board, Abhängigkeiten, Risiken, Objectives und
 Confidence Vote. Was Issue-Tracker wie Jira schon gut können, etwa die Planung auf Story-Ebene, macht PIckel bewusst
 nicht. Bereiche, Releases und Nicht-Ziele stehen in
-[`spec/fachliche-spezifikation.md`](../spec/fachliche-spezifikation.md) → «MVP-Umfang».
+[`produkt.md`](produkt.md) → «MVP-Umfang».
 
-Heute umgesetzt ist ein Durchstich durch alle Schichten: **Program Increment anlegen und auflisten**
-([US-1](../spec/user-stories/1-pi-anlegen.md)). Die fachliche Breite kommt Story für Story.
+Heute umgesetzt ist Release M1 «Klebezettel-Wand ersetzt»; was das System im Einzelnen tut, steht in
+[`openspec/specs/`](../openspec/specs/). Die fachliche Breite kommt Change für Change.
 
 ### Qualitätsziele
 
 | Prio | Qualitätsziel | Bedeutung für PIckel |
 |------|---------------|---------------------|
-| 1 | Änderbarkeit | Neue Fachlichkeit kommt Story für Story dazu, ohne bestehende Schichten umzubauen |
+| 1 | Änderbarkeit | Neue Fachlichkeit kommt Change für Change dazu, ohne bestehende Schichten umzubauen |
 | 2 | Testbarkeit | Fachlogik ohne Quarkus und ohne Datenbank testbar; jede Regel durch einen Test belegt |
 | 3 | Korrektheit | Fachliche Regeln (z. B. Enddatum nach Startdatum) gelten an genau einem Ort |
 | 4 | Bedienbarkeit | Oberfläche Deutsch (Schweiz), Du-Form, verständliche Fehlermeldungen |
@@ -58,8 +60,8 @@ JAR; für Entwicklung und Tests braucht es Podman oder Docker (Dev Services).
 ### Organisatorisch
 
 Spezifikation und Tests vor dem Code, Qualitäts-Gate vor jedem Push, Sprache der Oberfläche:
-[`CLAUDE.md`](../CLAUDE.md) → «Wichtigste Regeln». Arbeitsablauf mit Issues und PRs auf GitHub:
-[`.claude/flow.md`](../.claude/flow.md).
+[`CLAUDE.md`](../CLAUDE.md) → «Wichtigste Regeln». Arbeitsablauf mit OpenSpec: ebenda →
+«Arbeitsablauf mit Claude».
 
 ## 3. Kontextabgrenzung
 
@@ -217,8 +219,7 @@ Ein Deployment-Ziel ist noch nicht festgelegt (Abschnitt 11).
 Eine Fachregel gilt an genau einem Ort, im Domain-Objekt ([`.claude/rules/java.md`](../.claude/rules/java.md)).
 Die REST-Schicht prüft keine Felder, sie liest nur JSON. `ExceptionMapper` im REST-Adapter übersetzen fachliche
 Exceptions, fehlenden Inhalt, kaputtes JSON und unpassende Werte in HTTP 400 mit `{ "message": … }`, ein
-unbekanntes PI in HTTP 404 mit demselben Körper (Vertrag:
-[`spec/fachliche-spezifikation.md`](../spec/fachliche-spezifikation.md) → «REST-API», Entscheid:
+unbekanntes PI in HTTP 404 mit demselben Körper (Entscheid:
 [ADR 0003](adr/0003-fehlervertrag.md)). Das Formular prüft Pflichtfelder und Länge nur, um früher zu melden. Die Datenbank sichert zusätzlich mit Constraints ab (`NOT NULL`, `CHECK (end_date > start_date)`,
 `CHECK (iteration_length_weeks BETWEEN 1 AND 4)`).
 
@@ -269,8 +270,8 @@ Testpyramide, Werkzeuge und Tag-Routing der Gherkin-Szenarien: [`CLAUDE.md`](../
 Alle Entscheide mit Titel, Status und Datum: [`docs/adr/README.md`](adr/README.md). Der Index wird aus den
 ADR-Köpfen erzeugt (`scripts/adr-index.sh`) und nie von Hand gepflegt.
 
-Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Story im Change-Ordner
-(`spec/changes/<nr>-<slug>/entscheide.md`).
+Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Änderung in deren
+`design.md` (`openspec/changes/<name>/`).
 
 ## 10. Qualitätsanforderungen
 
@@ -281,7 +282,7 @@ Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Sto
 | Eine Resource greift direkt aufs Repository zu; der Build bricht | Änderbarkeit | `ArchitectureTest` |
 | Ein Benutzer gibt ein Enddatum vor dem Startdatum ein; er sieht eine verständliche Meldung, nichts wird gespeichert | Bedienbarkeit, Korrektheit | `CucumberIT`, Vitest |
 | Das gepackte JAR startet gegen eine leere Datenbank; Schema wird angelegt, UI ausgeliefert | Betreibbarkeit | `SmokeIT` |
-| Code ändert sich ohne nachgeführte Story | Änderbarkeit | CI-Job «Spec-Drift» |
+| Eine Spec oder ein offener Change verletzt das OpenSpec-Format | Änderbarkeit | `scripts/check-specs.sh`, CI-Job «Spec-Drift» |
 
 ## 11. Risiken und technische Schulden
 
@@ -296,7 +297,7 @@ Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Sto
 ## 12. Glossar
 
 Fachbegriffe (PI, ART, Team, Iteration, Feature, Abhängigkeit, PI Objective):
-[`spec/fachliche-spezifikation.md`](../spec/fachliche-spezifikation.md) → «Begriffe». Zusätzlich technisch:
+[`produkt.md`](produkt.md) → «Begriffe». Zusätzlich technisch:
 
 | Begriff | Bedeutung |
 |---------|-----------|

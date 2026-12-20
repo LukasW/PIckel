@@ -20,4 +20,5 @@ paths:
   `border-border`, `bg-accent`, `text-danger` (definiert in `src/styles.css`). Nicht `bg-blue-600` usw., weil
   Hell-/Dunkelmodus und spätere Themes nur über die Tokens funktionieren
 - **Prettier** (Breite 100, Single Quotes): `npm run format` vor dem Commit; `format:check` ist CI-Gate
-- **Vitest-Testnamen mit Suffix `(US-<nr>)`**, damit `check`-Skripte und Reviewer den Test der Story zuordnen
+- **Vitest-Testnamen beschreiben das Verhalten aus der Spec.** Das Suffix `(US-<nr>)` an älteren Tests ist die Nummer
+  des GitHub-Issues; neue Tests tragen keines

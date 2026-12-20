@@ -1,0 +1,15 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Language: Deutsch (Schweiz)
+  All artifacts must be written in Deutsch (Schweiz): ss statt Eszett, Du-Form für Texte der Oberfläche.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  SAFe-Begriffe (Program Increment, ART, Feature, PI Objective) bleiben englisch.
+  Fachbegriffe, MVP-Umfang und Releases stehen in docs/produkt.md.
+
+rules:
+  design:
+    - Ordne jede Änderung einer Hexagon-Schicht zu (Domain, Application, Adapter, Frontend).
+  tasks:
+    - Nenne je Aufgabe den Test, der sie belegt, und plane ihn vor dem Code.

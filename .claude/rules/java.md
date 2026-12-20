@@ -22,4 +22,4 @@ paths:
 - **Namen:** Domain `ProgramIncrement`, Entity `ProgramIncrementEntity`, Port `ProgramIncrementRepository`, Adapter
   `ProgramIncrementRepositoryAdapter`, Service `ProgramIncrementService` implementiert `ProgramIncrementUseCase`,
   REST `ProgramIncrementResource`
-- **Testmethoden ohne Story-Suffix**; den Bezug zur Story trägt das Feature als `# JUnit: <Pfad>/<Klasse> → <methode>`
+- **Testmethoden ohne Suffix**; den Bezug zum Szenario trägt die `.feature`-Datei als `# JUnit: <Pfad>/<Klasse> → <methode>`

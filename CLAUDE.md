@@ -5,8 +5,8 @@
 PIckel — ein Werkzeug für das **PI Planning** (SAFe): Program Increments, Teams, Features, Abhängigkeiten und
 PI-Ziele planen. Begonnen als Walking Skeleton «Program Increment anlegen und auflisten» durch alle Schichten
 (Angular → REST → Use Case → Domain → Panache → PostgreSQL/Liquibase); Release M1 «Klebezettel-Wand ersetzt» ist
-umgesetzt (PI-Setup, Backlog, Program Board, Abhängigkeiten). Fachliche Breite kommt weiter Story für Story, als
-Nächstes M2 (`spec/fachliche-spezifikation.md` → «Releases»).
+umgesetzt (PI-Setup, Backlog, Program Board, Abhängigkeiten). Fachliche Breite kommt weiter Change für
+Change, als Nächstes M2 (`docs/produkt.md` → «Releases»).
 
 Ein Maven-Modul: Quarkus-Backend und Angular-SPA (über Quinoa) in einem deploybaren JAR.
 
@@ -92,11 +92,12 @@ Health: `/q/health`. Weitere Befehle (Loop, Formatieren, Mutation): `.claude/flo
 | Mutation | PIT (`-Pmutation`) | ob die Unit-Tests in `domain/` und `application/` Fehler finden (≥ 80 %) |
 | Integration | `CucumberIT` (REST-assured gegen Dev-Services-PostgreSQL) | REST-Verträge, Persistenz |
 | Smoke | `SmokeIT` | gepacktes JAR bootet, Liquibase + Hibernate-Validate, UI wird ausgeliefert |
-| E2E | — (noch nicht eingerichtet) | erst, wenn eine Story einen echten Browser zwingend braucht |
+| E2E | — (noch nicht eingerichtet) | erst, wenn ein Change einen echten Browser zwingend braucht |
 
 - **Unit ist der Default.** Nach oben geht nur, was darunter nicht beweisbar ist — höhere Ebenen sind langsamer und
   bremsen den Loop des Agenten
-- Gherkin unter `src/test/resources/features/` ist die Spezifikation. Tags: ohne Tag → `CucumberIT`; `@Unit` →
+- Die Spezifikation steht unter `openspec/specs/`; Gherkin unter `src/test/resources/features/` ist nur das Werkzeug der
+  Integrationstests. Tags: ohne Tag → `CucumberIT`; `@Unit` →
   belegt durch JUnit/Vitest mit Kommentar `# JUnit: <Pfad>/<Klasse> → <methode>` bzw.
   `# Vitest: <spec> → <testname>`; `@E2E` → Browser; `@Pending` → nicht umgesetzt
 - Neue Logik → Unit-Test; neuer/geänderter Endpunkt oder Persistenz → `CucumberIT`-Szenario
@@ -111,7 +112,13 @@ Health: `/q/health`. Weitere Befehle (Loop, Formatieren, Mutation): `.claude/flo
 
 ## Arbeitsablauf mit Claude
 
-Agenten und Hooks liegen im Repository unter `.claude/`, die Skills nach [agentskills.io](https://agentskills.io)
-unter `.agents/skills/` (ADR 0002), Projektangaben in
-[`.claude/flow.md`](.claude/flow.md), Überblick in [`claude-guide.md`](claude-guide.md):
-`/flow-task <beschreibung>` → `/flow-plan <nr>` → `/clear` → `/flow-implement <nr>` → `/flow-ship`.
+Gearbeitet wird mit [OpenSpec](https://github.com/Fission-AI/OpenSpec) im Standard-Schema (ADR 0008):
+`/openspec-explore` → `/openspec-propose <name>` → `/clear` → `/openspec-apply-change` →
+`/openspec-archive-change`.
+
+- `openspec/specs/` beschreibt, was das System heute tut; `openspec/changes/<name>/` enthält eine geplante Änderung
+- Die Specs ändert nur das Archivieren eines Change, nie direkt von Hand. Ohne geändertes Verhalten (Refactoring, Build)
+  trägt der Change `skip_specs: true` in `.openspec.yaml`
+- `openspec/changes/archive/` enthält auch die Change-Ordner aus der Zeit vor OpenSpec, unverändert im alten Format
+- `scripts/check-specs.sh` prüft die Form der Specs (Gate und CI); ob der Code sie erfüllt, belegen die Tests
+- Hooks unter `.claude/`, Build-Befehle in [`.claude/flow.md`](.claude/flow.md)

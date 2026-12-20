@@ -13,10 +13,7 @@
       "Bash(./mvnw:*)",
       "Bash(scripts/gate.sh:*)",
       "Bash(bash .claude/flow/scripts/check-test-edit.sh:*)",
-      "Bash(bash .claude/flow/scripts/check-story-drift.sh:*)",
       "Bash(.claude/flow/scripts/check-test-edit.sh:*)",
-      "Bash(.claude/flow/scripts/check-story-drift.sh:*)",
-      "Bash(.claude/flow/scripts/issue-cost.sh:*)",
       "Bash(mkdir:*)",
       "Bash(cp:*)",
       "Bash(mv:*)",
@@ -81,11 +78,6 @@
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/reviewer-reminder.sh",
-            "timeout": 10
-          },
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/flow/scripts/check-spelling.sh",
