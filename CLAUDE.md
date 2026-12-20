@@ -113,7 +113,8 @@ Health: `/q/health`. Weitere Befehle (Loop, Formatieren, Mutation): `.claude/flo
 ## Arbeitsablauf mit Claude
 
 Dieser Branch (`proto/openspec`) probiert [OpenSpec](https://github.com/Fission-AI/OpenSpec) im Originalzustand aus:
-`/opsx:explore` → `/opsx:propose <name>` → `/clear` → `/opsx:apply` → `/opsx:archive`.
+`/openspec-explore` → `/openspec-propose <name>` → `/clear` → `/openspec-apply-change` →
+`/openspec-archive-change`.
 
 - `openspec/specs/` beschreibt, was das System heute tut; `openspec/changes/<name>/` enthält eine geplante Änderung
 - `spec/` ist der Stand vor OpenSpec: nur Nachschlagewerk, nicht nachführen und nicht als Ganzes migrieren
