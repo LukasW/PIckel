@@ -7,13 +7,27 @@ Quarkus 3.40 + Angular 22 in einem deploybaren JAR (Quinoa). Die SPA liegt unter
 
 ## Voraussetzungen
 
-- Java 25, Node aus `.nvmrc`, npm 11
+Entwickelt wird direkt auf dem eigenen Rechner:
+
+- Java 25, Node aus `.nvmrc` (z. B. über nvm), npm 11
 - Podman oder Docker (Dev Services starten PostgreSQL)
+- `jq` (Claude-Hooks), `gitleaks` (pre-commit) und `gh` (Issues und PRs)
 
 ## Entwicklung
 
+Einmal nach dem Klonen:
+
 ```bash
-cd src/main/webapp && npm ci && cd -   # einmal nach dem Klonen
+brew install jq gitleaks gh
+git config core.hooksPath .githooks    # pre-commit: Gitleaks, Prettier, Spotless
+nvm install                            # Node-Version aus .nvmrc
+(cd src/main/webapp && npm ci)
+```
+
+Danach:
+
+```bash
+nvm use
 ./mvnw quarkus:dev                     # http://localhost:8080 (Hot-Reload für Java und Angular)
 ```
 

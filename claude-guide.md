@@ -70,8 +70,8 @@ Symlinks unter `.claude/skills/` aus `.agents/skills/`. Ein neuer Skill braucht 
 (`ln -s ../../.agents/skills/<name> .claude/skills/<name>`). Ein global
 installiertes Plugin `flow@grudligstrasse` ist über `settings.json` für dieses Repository abgeschaltet, damit die Hooks nicht
 doppelt laufen. Für Issues und PRs `gh auth login`. Die Hooks brauchen `jq` und halten ohne es an (fail-closed).
-Einmal pro Klon `git config core.hooksPath .githooks` und `brew install gitleaks jq`; im Devcontainer erledigt
-`post-create.sh` `jq` und `hooksPath`.
+Einmal pro Klon `git config core.hooksPath .githooks` und `brew install gitleaks jq`; die ganze lokale Einrichtung
+steht im [`README.md`](README.md).
 
 ## Wo steht was
 
