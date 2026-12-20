@@ -6,7 +6,7 @@ Abhängigkeiten; im Browser öffnen.
 | Datei | Inhalt |
 |-------|--------|
 | `index.html` | «AI Champions: Wohin wir gehen» — Zukunft (Spec Driven, Dark Factory), Schritt 1: Spec Driven, Zum Üben (eigenes Harness, PIckel, Einrichtung), Rolle der Champions, Abgrenzung zur AI Factory |
-| `flow.html` | «Der Flow-Prozess und seine Elemente» — Vertiefung: Elemente (Bausteine, Kontext, Hooks, Leitplanken, Testpyramide), Ablauf vom Issue bis zum PR, Alltag (Demo, Gewohnheiten, Stolpersteine) |
+| `flow.html` | «Der Ablauf mit OpenSpec und seine Elemente» — Vertiefung: Elemente (Bausteine, Kontext, Hooks, Leitplanken, Testpyramide), Ablauf von der Idee bis zur nachgeführten Spec, Alltag (Demo, Gewohnheiten, Stolpersteine) |
 
 ## Bedienung
 
@@ -25,9 +25,8 @@ Die Adresse merkt sich die Folie (`flow.html#12`), ein Neuladen bleibt also auf 
 
 - Jede Folie ist ein `<section class="slide">`, die Sprechernotizen stehen im `<aside class="notes">` darin.
   Fusszeile und Seitenzahl setzt das Script am Ende der Datei
-- Die Fakten stammen aus `CLAUDE.md`, `claude-guide.md`, `.claude/flow.md`, `.claude/settings.json`, `README.md`,
-  `spec/fachliche-spezifikation.md`, `spec/user-stories/` (Stand der Releases), `docs/adr/` und
-  `.agents/skills/flow-implement/SKILL.md`. Ändert sich der Ablauf oder der fachliche Stand dort, die Folien
+- Die Fakten stammen aus `CLAUDE.md`, `.claude/flow.md`, `.claude/settings.json`, `README.md`,
+  `docs/produkt.md` (Stand der Releases), `openspec/`, `docs/adr/` und `.agents/skills/openspec*/`. Ändert sich der Ablauf oder der fachliche Stand dort, die Folien
   nachführen
 - Farben, Raster und Logo folgen der CSS-Präsentationsvorlage: Navy `#00327D`, Cyan `#00A4E0`, Markenverlauf nur
   auf Titel-, Kapitel- und Statementfolien, eckige Flächen ohne Rahmen, Arial
