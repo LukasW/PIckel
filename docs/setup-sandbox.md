@@ -115,6 +115,10 @@ mkdir -p ~/.jdks && ln -sfn /opt/jdk ~/.jdks/temurin-25
 
 export JAVA_HOME=/opt/jdk PATH=/opt/jdk/bin:/opt/node/bin:$PATH
 npm install -g npm@11.17.0
+
+# OpenSpec-CLI, die Skills unter .agents/skills/ rufen es auf
+npm install -g @fission-ai/openspec@2.4.1
+sudo ln -sfn /opt/node/bin/openspec /usr/local/bin/openspec
 ```
 
 Danach in derselben Shell Projekt und Identität einrichten. Der Pfad ist in der Sandbox gleich wie auf deinem Rechner, ersetze `<benutzer>`:

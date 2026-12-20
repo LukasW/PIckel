@@ -5,7 +5,8 @@ Ergänzt `CLAUDE.md`. Die Regeln dort gelten weiterhin.
 ## Ablauf
 
 - Lege immer zuerst einen Branch `feat/<id>` an. Arbeite nie direkt auf `main`
-- Lies vor der Umsetzung die Spec unter `docs/tasks/<id>.md`
+- Lies vor der Umsetzung den Change unter `openspec/changes/<name>/` (`proposal.md`, `specs/`, `design.md`, `tasks.md`)
+  und hake erledigte Aufgaben in `tasks.md` ab. Was das System heute tut, steht in `openspec/specs/`
 - Führe am Schluss die Tests aus und committe. **Nicht pushen**: Die Commits werden auf dem Host geholt und geprüft
 
 ## Nicht ändern
