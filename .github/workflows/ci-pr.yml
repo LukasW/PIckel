@@ -106,9 +106,6 @@ jobs:
         working-directory: src/main/webapp
         run: npm ci
 
-      - name: Skills gegen agentskills.io prüfen
-        run: bash scripts/check-skills.sh
-
       - name: ADR-Index aktuell
         run: bash scripts/adr-index.sh --check
 

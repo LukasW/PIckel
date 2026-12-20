@@ -2,7 +2,7 @@
 # Lokales Gate: dieselben Prüfungen wie CI, in einer Kette. Agent und Mensch lassen es vor jedem Push grün laufen,
 # damit der Agent sein eigener erster Reviewer ist und CI nicht als Fehlersuche dient.
 #
-#   scripts/gate.sh          Skills (agentskills.io), ADR-Index, Format (Prettier, Spotless), npm audit, Unit inkl.
+#   scripts/gate.sh          ADR-Index, Format (Prettier, Spotless), npm audit, Unit inkl.
 #                            ArchUnit, Vitest, Mutation, CucumberIT, SmokeIT, Container-Image (Podman oder Docker)
 #   scripts/gate.sh --fast   ohne Integration (keine Container nötig), wie der Unit-Job in CI
 #
@@ -28,7 +28,6 @@ step() {
   fi
 }
 
-step skills    scripts/check-skills.sh
 step adrs      scripts/adr-index.sh --check
 step guards    bash -c 'for t in guard-labels guard-push guard-env hook-input issue-cost; do bash .claude/flow/scripts/test-$t.sh || exit 1; done'
 step prettier  bash -c 'cd src/main/webapp && npm run format:check'

@@ -96,7 +96,8 @@ Health: `/q/health`. Weitere Befehle (Loop, Formatieren, Mutation): `.claude/flo
 
 - **Unit ist der Default.** Nach oben geht nur, was darunter nicht beweisbar ist — höhere Ebenen sind langsamer und
   bremsen den Loop des Agenten
-- Gherkin unter `src/test/resources/features/` ist die Spezifikation. Tags: ohne Tag → `CucumberIT`; `@Unit` →
+- Die Spezifikation steht unter `openspec/specs/`; Gherkin unter `src/test/resources/features/` ist nur das Werkzeug der
+  Integrationstests. Tags: ohne Tag → `CucumberIT`; `@Unit` →
   belegt durch JUnit/Vitest mit Kommentar `# JUnit: <Pfad>/<Klasse> → <methode>` bzw.
   `# Vitest: <spec> → <testname>`; `@E2E` → Browser; `@Pending` → nicht umgesetzt
 - Neue Logik → Unit-Test; neuer/geänderter Endpunkt oder Persistenz → `CucumberIT`-Szenario
@@ -111,7 +112,9 @@ Health: `/q/health`. Weitere Befehle (Loop, Formatieren, Mutation): `.claude/flo
 
 ## Arbeitsablauf mit Claude
 
-Agenten und Hooks liegen im Repository unter `.claude/`, die Skills nach [agentskills.io](https://agentskills.io)
-unter `.agents/skills/` (ADR 0002), Projektangaben in
-[`.claude/flow.md`](.claude/flow.md), Überblick in [`claude-guide.md`](claude-guide.md):
-`/flow-task <beschreibung>` → `/flow-plan <nr>` → `/clear` → `/flow-implement <nr>` → `/flow-ship`.
+Dieser Branch (`proto/openspec`) probiert [OpenSpec](https://github.com/Fission-AI/OpenSpec) im Originalzustand aus:
+`/opsx:explore` → `/opsx:propose <name>` → `/clear` → `/opsx:apply` → `/opsx:archive`.
+
+- `openspec/specs/` beschreibt, was das System heute tut; `openspec/changes/<name>/` enthält eine geplante Änderung
+- `spec/` ist der Stand vor OpenSpec: nur Nachschlagewerk, nicht nachführen und nicht als Ganzes migrieren
+- Hooks unter `.claude/`, Build-Befehle in [`.claude/flow.md`](.claude/flow.md)

@@ -11,7 +11,8 @@ jede Regel hat genau einen Ort:
 | Einzelne Änderungen mit Akzeptanzkriterien | [`spec/user-stories/`](../spec/user-stories/), Szenarien unter `src/test/resources/features/` |
 | Tech Stack, Schichten, Testpyramide, Code-Regeln, Sprache (gilt für Claude Code und Copilot CLI, ADR 0007) | [`CLAUDE.md`](../CLAUDE.md), [`.claude/rules/`](../.claude/rules/) |
 | Entscheide | [`docs/adr/`](adr/) |
-| Ablauf, Build, Definition of Done | [`.claude/flow.md`](../.claude/flow.md) |
+| Ablauf (OpenSpec) | [`CLAUDE.md`](../CLAUDE.md) → «Arbeitsablauf mit Claude» |
+| Build | [`.claude/flow.md`](../.claude/flow.md) |
 
 ## 1. Einführung und Ziele
 
@@ -58,8 +59,8 @@ JAR; für Entwicklung und Tests braucht es Podman oder Docker (Dev Services).
 ### Organisatorisch
 
 Spezifikation und Tests vor dem Code, Qualitäts-Gate vor jedem Push, Sprache der Oberfläche:
-[`CLAUDE.md`](../CLAUDE.md) → «Wichtigste Regeln». Arbeitsablauf mit Issues und PRs auf GitHub:
-[`.claude/flow.md`](../.claude/flow.md).
+[`CLAUDE.md`](../CLAUDE.md) → «Wichtigste Regeln». Arbeitsablauf mit OpenSpec: ebenda →
+«Arbeitsablauf mit Claude».
 
 ## 3. Kontextabgrenzung
 
@@ -269,8 +270,8 @@ Testpyramide, Werkzeuge und Tag-Routing der Gherkin-Szenarien: [`CLAUDE.md`](../
 Alle Entscheide mit Titel, Status und Datum: [`docs/adr/README.md`](adr/README.md). Der Index wird aus den
 ADR-Köpfen erzeugt (`scripts/adr-index.sh`) und nie von Hand gepflegt.
 
-Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Story im Change-Ordner
-(`spec/changes/<nr>-<slug>/entscheide.md`).
+Neue Entscheide als `docs/adr/NNNN-<slug>.md`; Entscheide zu einer einzelnen Änderung in deren
+`design.md` (`openspec/changes/<name>/`).
 
 ## 10. Qualitätsanforderungen
 
