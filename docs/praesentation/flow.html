@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Der Flow-Prozess und seine Elemente</title>
+<title>Der Ablauf mit OpenSpec und seine Elemente</title>
 <style>
   :root {
     --navy: #00327D; --cyan: #00A4E0; --ice: #CCEDF9; --ice2: #99DBF3; --mid: #092768;
@@ -222,10 +222,10 @@
 <!-- 1 Titel -->
 <section class="slide title nofooter">
   <div class="band"></div>
-  <h1>Der Flow-Prozess<br>und seine Elemente</h1>
-  <p class="meta">AI Champions · Vertiefung am Beispiel von PIckel<br>Luzern, 07.11.2026<br>Lukas Weibel<br><br>Intern</p>
+  <h1>Der Ablauf mit OpenSpec<br>und seine Elemente</h1>
+  <p class="meta">AI Champions · Vertiefung am Beispiel von PIckel<br>Luzern, 07.11.2026, nachgeführt am 20.12.2026<br>Lukas Weibel<br><br>Intern</p>
   <img class="logo" src="logo-css.png" alt="CSS">
-  <aside class="notes">Vertiefung zum Vortrag «AI Champions: Wohin wir gehen». Hier geht es darum, wie der Flow-Prozess in PIckel funktioniert und aus welchen Elementen der Harness besteht: Kontext, Skills, Agents, Hooks und Leitplanken.</aside>
+  <aside class="notes">Vertiefung zum Vortrag «AI Champions: Wohin wir gehen». Hier geht es darum, wie in PIckel mit OpenSpec gearbeitet wird und aus welchen Elementen der Harness besteht: Kontext, Spezifikation, Skills, Hooks und Leitplanken. Bis Dezember 2026 hatte PIckel dafür einen eigenen Ablauf mit /flow-Commands; ADR 0008 hält fest, warum er ersetzt wurde.</aside>
 </section>
 
 <!-- 2 Agenda -->
@@ -233,10 +233,10 @@
   <h2>Agenda</h2>
   <div class="body agenda" style="top:150px">
     <div class="row"><span class="n">01</span><div><div class="t">Elemente</div><div class="d">Bausteine, Kontext, Hooks und Leitplanken, Testpyramide</div></div><span class="p">S. 03</span></div>
-    <div class="row"><span class="n">02</span><div><div class="t">Ablauf</div><div class="d">Von der Idee zum PR, Modelle, Copilot, Nachtlauf</div></div><span class="p">S. 11</span></div>
+    <div class="row"><span class="n">02</span><div><div class="t">Ablauf</div><div class="d">Vier Commands, Change-Ordner, Spec-Format, Copilot, Grenzen</div></div><span class="p">S. 11</span></div>
     <div class="row"><span class="n">03</span><div><div class="t">Im Alltag</div><div class="d">Demo, Gewohnheiten, Stolpersteine</div></div><span class="p">S. 17</span></div>
   </div>
-  <aside class="notes">Teil 1 zeigt, aus welchen Elementen der Harness besteht. Teil 2 den Ablauf vom Issue bis zum PR. Teil 3, wie man das vorführt und worauf man im Alltag achtet.</aside>
+  <aside class="notes">Teil 1 zeigt, aus welchen Elementen der Harness besteht. Teil 2 den Ablauf von der Idee bis zum archivierten Change. Teil 3, wie man das vorführt und worauf man im Alltag achtet.</aside>
 </section>
 
 <!-- 3 Kapitel Elemente -->
@@ -244,7 +244,7 @@
   <div class="band"></div>
   <div class="no">01</div>
   <h2>Elemente</h2>
-  <p class="sub">Kontext, Skills, Agents, Hooks und Leitplanken, alle versioniert im Repository</p>
+  <p class="sub">Kontext, Spezifikation, Skills, Hooks und Leitplanken, alle versioniert im Repository</p>
   <aside class="notes">Zuerst schauen wir ins Repository: Aus welchen Elementen besteht der Harness?</aside>
 </section>
 
@@ -258,7 +258,7 @@
     <div class="layer"><div class="t">Domain</div><div class="d">Records mit Validierung, framework-frei; ArchUnit bricht den Build bei einem Verstoss</div></div>
     <div class="layer"><div class="t">Persistenz</div><div class="d">Hibernate Panache im Adapter, PostgreSQL, Schema nur über neue Liquibase-Migrationen</div></div>
   </div>
-  <aside class="notes">PIckel ist ein Werkzeug für das PI Planning nach SAFe. Technik: Java 25 mit Quarkus 3.40, Angular 22 über Quinoa im selben Maven-Modul. Hexagonal: Abhängigkeiten zeigen nur nach innen, die Domain kennt kein Framework. Das ist eine Leitplanke für den Agenten, denn ArchUnit bricht den Build, wenn Fachlogik in die falsche Schicht rutscht. Angefangen hat es als Walking Skeleton durch alle Schichten; die M1-Stories kamen dazu, ohne dass sich an diesem Schnitt etwas geändert hat.</aside>
+  <aside class="notes">PIckel ist ein Werkzeug für das PI Planning nach SAFe. Technik: Java 25 mit Quarkus 3.40, Angular 22 über Quinoa im selben Maven-Modul. Hexagonal: Abhängigkeiten zeigen nur nach innen, die Domain kennt kein Framework. Das ist eine Leitplanke für den Agenten, denn ArchUnit bricht den Build, wenn Fachlogik in die falsche Schicht rutscht. Angefangen hat es als Walking Skeleton durch alle Schichten; die übrigen Funktionen von M1 kamen dazu, ohne dass sich an diesem Schnitt etwas geändert hat.</aside>
 </section>
 
 <!-- 5 Bausteine -->
@@ -275,14 +275,14 @@
     <div class="card">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
       <div class="t">Ablauf</div>
-      <div class="d">Wie aus einer Idee ein PR wird, als Slash-Commands.</div>
-      <div class="d mono" style="font-size:14px;color:var(--navy)">.agents/skills/<br>flow-*/SKILL.md</div>
+      <div class="d">Wie aus einer Idee Code wird, als Slash-Commands.</div>
+      <div class="d mono" style="font-size:14px;color:var(--navy)">.agents/skills/<br>openspec*/SKILL.md</div>
     </div>
     <div class="card">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg>
-      <div class="t">Spezialisten</div>
-      <div class="d">Subagenten mit engem Auftrag und frischem Kontext.</div>
-      <div class="d mono" style="font-size:14px;color:var(--navy)">.claude/agents/*.md</div>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M12 6h8M12 13h8M12 20h8"/></svg>
+      <div class="t">Spezifikation</div>
+      <div class="d">Was das System heute tut und was sich ändern soll.</div>
+      <div class="d mono" style="font-size:14px;color:var(--navy)">openspec/specs/<br>openspec/changes/</div>
     </div>
     <div class="card">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>
@@ -291,30 +291,30 @@
       <div class="d mono" style="font-size:14px;color:var(--navy)">settings.json<br>Hooks, gate.sh<br>CI-Jobs</div>
     </div>
   </div>
-  <p class="d" style="position:absolute;left:var(--L);top:600px;width:var(--W);font-size:18px">Agenten, Hooks und Skills lädt Claude Code direkt aus dem Repository. Die Skills folgen dem offenen Standard agentskills.io (ADR 0002); darum liest sie auch die Copilot CLI (ADR 0007).</p>
-  <aside class="notes">Das ist die Landkarte für das ganze Kapitel. Kontext sagt dem Agenten, was gilt. Ablauf sagt ihm, in welcher Reihenfolge er arbeitet. Spezialisten prüfen seine Arbeit mit eigenem, frischem Kontext. Leitplanken erzwingen, was nicht verhandelbar ist. Nichts davon ist eine persönliche Einstellung auf einem Laptop: Es liegt im Repository, geht durch das Code-Review und gilt für alle gleich.</aside>
+  <p class="d" style="position:absolute;left:var(--L);top:600px;width:var(--W);font-size:18px">Hooks und Skills lädt Claude Code direkt aus dem Repository. Die Skills erzeugt OpenSpec; sie folgen dem offenen Standard agentskills.io (ADR 0002), darum findet sie auch die Copilot CLI (ADR 0007).</p>
+  <aside class="notes">Das ist die Landkarte für das ganze Kapitel. Kontext sagt dem Agenten, was gilt. Ablauf sagt ihm, in welcher Reihenfolge er arbeitet. Die Spezifikation sagt ihm, wogegen er arbeitet. Leitplanken erzwingen, was nicht verhandelbar ist. Nichts davon ist eine persönliche Einstellung auf einem Laptop: Es liegt im Repository, geht durch das Code-Review und gilt für alle gleich.</aside>
 </section>
 
 <!-- 6 Wo was liegt -->
 <section class="slide">
   <h2>Wo was liegt</h2>
-  <p class="sub">Einstieg für Neue: claude-guide.md</p>
+  <p class="sub">Einstieg für Neue: README.md und CLAUDE.md</p>
   <div class="body">
     <table class="tbl">
       <tr><th style="width:30%">Pfad</th><th>Inhalt</th></tr>
       <tr><td class="mono">CLAUDE.md</td><td>Wichtigste Regeln, Architektur, Testpyramide; lädt in jeder Session</td></tr>
       <tr><td class="mono">.claude/rules/</td><td>java.md und angular.md, laden nur bei passenden Pfaden</td></tr>
-      <tr><td class="mono">.claude/flow.md</td><td>Projektangaben für Skills und Agenten: Build, Reviewer, Definition of Done</td></tr>
-      <tr><td class="mono">.agents/skills/flow-*/</td><td>Die Slash-Commands /flow-task bis /flow-ship</td></tr>
-      <tr><td class="mono">.claude/agents/</td><td>test-author, spec-reviewer und vier Spezialisten</td></tr>
+      <tr><td class="mono">.claude/flow.md</td><td>Schalter für die Hooks und Build-Befehle</td></tr>
+      <tr><td class="mono">.agents/skills/openspec*/</td><td>Die Slash-Commands, von OpenSpec erzeugt und nicht angepasst</td></tr>
+      <tr><td class="mono">openspec/config.yaml</td><td>Vorgaben für die Artefakte: Sprache, Hexagon-Schicht, Test je Aufgabe</td></tr>
       <tr><td class="mono">.claude/flow/scripts/</td><td>Hooks und Prüfskripte in Bash, auch für Copilot; ohne jq halten sie an</td></tr>
       <tr><td class="mono">.claude/settings.json</td><td>Permissions allow/deny und Hook-Verdrahtung</td></tr>
-      <tr><td class="mono">spec/user-stories/</td><td>Was das System heute tut</td></tr>
-      <tr><td class="mono">spec/changes/&lt;nr&gt;-&lt;slug&gt;/</td><td>Delta, Entscheide, Plan und Notizen je Issue</td></tr>
+      <tr><td class="mono">openspec/specs/</td><td>Was das System heute tut, neun Specs nach Fachbereich</td></tr>
+      <tr><td class="mono">openspec/changes/&lt;name&gt;/</td><td>Eine geplante Änderung: Vorschlag, Delta, Design, Aufgaben</td></tr>
       <tr><td class="mono">scripts/gate.sh</td><td>Alle Prüfungen wie CI, vor jedem Push grün</td></tr>
     </table>
   </div>
-  <aside class="notes">Wer neu ins Projekt kommt, liest zuerst claude-guide.md, die Bedienungsanleitung des Ablaufs. CLAUDE.md lädt Claude in jeder Session; darum ist es kurz. Die Sprachregeln für Java und Angular laden erst, wenn passende Dateien im Spiel sind. Unter spec/ liegt die fachliche Wahrheit, unter spec/changes die Geschichte jeder Änderung. In der Demo diese Ordner einmal im Editor aufklappen.</aside>
+  <aside class="notes">Wer neu ins Projekt kommt, liest zuerst README.md für die Einrichtung und CLAUDE.md für Regeln und Ablauf. CLAUDE.md lädt Claude in jeder Session; darum ist es kurz. Die Sprachregeln für Java und Angular laden erst, wenn passende Dateien im Spiel sind. Unter openspec/specs liegt die fachliche Wahrheit, unter openspec/changes/archive die Geschichte jeder Änderung. Begriffe, MVP-Umfang und Releases stehen in docs/produkt.md, weil OpenSpec dafür keinen Ort hat. In der Demo diese Ordner einmal im Editor aufklappen.</aside>
 </section>
 
 <!-- 7 Kontext -->
@@ -325,7 +325,7 @@
     <div class="pillar"><div class="h">Kurz</div><div class="m d">CLAUDE.md nennt fünf «Wichtigste Regeln». Jede weitere Regel senkt die Chance, dass alle befolgt werden.</div><div class="f mono">CLAUDE.md</div></div>
     <div class="pillar"><div class="h">Begründet</div><div class="m d">Jede Regel nennt ihr Warum, etwa «sonst ist die Fachlogik nicht ohne Quarkus testbar». So wägt der Agent ab, statt zu raten.</div><div class="f">Wichtigste Regeln</div></div>
     <div class="pillar"><div class="h">Bei Bedarf geladen</div><div class="m d">java.md und angular.md tragen paths: im Frontmatter und kommen nur bei passenden Dateien in den Kontext.</div><div class="f mono">.claude/rules/</div></div>
-    <div class="pillar"><div class="h">An einem Ort</div><div class="m d">Jede Angabe steht einmal, andere Dateien verweisen darauf. Doppelte Regeln widersprechen sich irgendwann.</div><div class="f mono">claude-guide.md</div></div>
+    <div class="pillar"><div class="h">An einem Ort</div><div class="m d">Jede Angabe steht einmal, andere Dateien verweisen darauf. Doppelte Regeln widersprechen sich irgendwann.</div><div class="f mono">docs/adr/</div></div>
   </div>
   <aside class="notes">Kontext ist ein knappes Gut. Alles in CLAUDE.md wird bei jeder Anfrage mitgelesen. Deshalb wenige Regeln, jede mit Begründung. Die Begründung ist kein Schmuck: Sie erlaubt dem Modell, in Grenzfällen richtig zu entscheiden. Mehrere Commits im Projekt heissen «Doppelungen entfernt»; das ist laufende Pflege, kein Einmalaufwand.</aside>
 </section>
@@ -339,16 +339,16 @@
       <tr><th style="width:54%">Prüfung</th><th>Fängt ab</th></tr>
       <tr class="grp"><td colspan="2">Claude-Hooks</td></tr>
       <tr><td>guard-env, guard-push, guard-labels (vor dem Befehl)</td><td>.env lesen, Push auf main, Labels setzen</td></tr>
-      <tr><td>check-spelling, check-test-edit, reviewer-reminder, adr-index (nach dem Edit)</td><td>Eszett, abgeschwächte Tests, vergessene Reviews, veralteter ADR-Index</td></tr>
+      <tr><td>check-spelling, check-test-edit, adr-index (nach dem Edit)</td><td>Eszett, abgeschwächte Tests, veralteter ADR-Index</td></tr>
       <tr class="grp"><td colspan="2">Rechte und Build</td></tr>
       <tr><td>deny in .claude/settings.json</td><td>Force-Push, Admin-Merge, Secrets, Löschen über die API</td></tr>
       <tr><td>ArchUnit, PIT ab 80 %, Spotless, Prettier</td><td>Schichtverstösse, schwache Tests, Formatierung</td></tr>
       <tr class="grp"><td colspan="2">Git und CI</td></tr>
       <tr><td>pre-commit mit Gitleaks</td><td>Secrets im Commit</td></tr>
-      <tr><td>CI-Jobs Spec-Drift und needs-human-review</td><td>Code ohne Story; Migrationen, Abhängigkeiten, Harness-Änderungen</td></tr>
+      <tr><td>CI-Jobs Spec-Drift und needs-human-review</td><td>Specs mit falscher Form; Migrationen, Abhängigkeiten, Harness-Änderungen</td></tr>
     </table>
   </div>
-  <aside class="notes">Von innen nach aussen: Hooks greifen, bevor ein Befehl läuft oder direkt nach einem Edit. Ein PostToolUse-Hook mit Exit-Code 2 gibt seine Meldung direkt an Claude zurück. Permissions sperren gefährliche Befehle hart. Der Build prüft Architektur und Testqualität: PIT baut gezielt Fehler ein und schaut, ob die Tests sie finden. CI ist das letzte Netz: Spec-Drift ist rot bei Code ohne passende Story, und needs-human-review verlangt bei Migrationen, Abhängigkeiten und Änderungen am Harness eine menschliche Freigabe.</aside>
+  <aside class="notes">Von innen nach aussen: Hooks greifen, bevor ein Befehl läuft oder direkt nach einem Edit. Ein PostToolUse-Hook mit Exit-Code 2 gibt seine Meldung direkt an Claude zurück. Permissions sperren gefährliche Befehle hart. Der Build prüft Architektur und Testqualität: PIT baut gezielt Fehler ein und schaut, ob die Tests sie finden. CI ist das letzte Netz: Spec-Drift ist rot, wenn eine Spec oder ein offener Change das OpenSpec-Format verletzt. Ob Code ohne Spec geändert wurde, merkt der Job nicht mehr. Und needs-human-review verlangt bei Migrationen, Abhängigkeiten und Änderungen am Harness eine menschliche Freigabe.</aside>
 </section>
 
 <!-- 9 Statement -->
@@ -377,59 +377,64 @@
   <div class="band"></div>
   <div class="no">02</div>
   <h2>Ablauf</h2>
-  <p class="sub">Eine Session pro Issue, Slash-Command für Slash-Command</p>
-  <aside class="notes">Kapitel vier zeigt, wie man mit diesem Harness konkret arbeitet.</aside>
+  <p class="sub">OpenSpec im Standard-Schema: erst einig werden, dann bauen</p>
+  <aside class="notes">Dieses Kapitel zeigt, wie man mit OpenSpec konkret arbeitet, von der Idee bis zur nachgeführten Spezifikation.</aside>
 </section>
 
-<!-- 12 Idee zum PR -->
+<!-- 12 Idee zur Spec -->
 <section class="slide">
-  <h2>Von der Idee zum PR in fünf Commands</h2>
-  <p class="sub">Nach /flow-plan und nach /flow-ship mit /clear neu beginnen</p>
-  <div class="body grid process" style="bottom:170px">
-    <div class="card dark"><div class="n">01</div><div class="t">/flow-task</div><div class="d">Idee wird Issue mit Delta-Entwurf</div></div>
-    <div class="card"><div class="n">02</div><div class="t">/flow-grill-me</div><div class="d">Optional: Interview, wenn das Issue unscharf ist</div></div>
-    <div class="card"><div class="n">03</div><div class="t">/flow-plan</div><div class="d">plan.md schreiben, Delta bestätigen lassen</div></div>
-    <div class="card"><div class="n">04</div><div class="t">/flow-implement</div><div class="d">Tests zuerst, Code, Reviews, PR</div></div>
-    <div class="card"><div class="n">05</div><div class="t">/flow-ship</div><div class="d">Merge, Kosten ans Issue, Gelerntes festhalten</div></div>
+  <h2>Von der Idee zur nachgeführten Spec in vier Commands</h2>
+  <p class="sub">Nach dem Vorschlag mit /clear neu beginnen: Alles Nötige steht im Change-Ordner</p>
+  <div class="body grid process" style="grid-template-columns:repeat(4,1fr);bottom:170px">
+    <div class="card"><div class="n">01</div><div class="t" style="font-size:16px">/openspec-explore</div><div class="d">Optional: Idee durchdenken, Fragen klären, noch nichts festlegen</div></div>
+    <div class="card dark"><div class="n">02</div><div class="t" style="font-size:16px">/openspec-propose</div><div class="d">Vorschlag, Delta, Design und Aufgaben in einem Zug; der Mensch liest und korrigiert</div></div>
+    <div class="card"><div class="n">03</div><div class="t" style="font-size:16px">/openspec-apply-change</div><div class="d">Aufgaben aus tasks.md umsetzen und abhaken</div></div>
+    <div class="card"><div class="n">04</div><div class="t" style="font-size:16px">/openspec-archive-change</div><div class="d">Delta in die Specs übernehmen, Ordner ins Archiv</div></div>
   </div>
   <div style="position:absolute;left:var(--L);width:var(--W);top:575px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);padding-top:16px">
-    <div class="d"><b class="mono" style="color:var(--navy)">/flow-fast</b> · kleine Änderung in einem Zug</div>
-    <div class="d"><b class="mono" style="color:var(--navy)">/flow-fix-build</b> · der Build ist rot</div>
-    <div class="d"><b class="mono" style="color:var(--navy)">/flow-night-batch</b> · ein Epic über Nacht</div>
+    <div class="d"><b class="mono" style="color:var(--navy)">/openspec</b> · Wo stehe ich, was kommt als Nächstes?</div>
+    <div class="d"><b class="mono" style="color:var(--navy)">/openspec-update-change</b> · den Plan anpassen</div>
+    <div class="d"><b class="mono" style="color:var(--navy)">/openspec-sync-specs</b> · Specs nachführen, Change bleibt offen</div>
   </div>
-  <aside class="notes">Faustregel: eine Session pro Issue. Nach /flow-plan und nach /flow-ship macht man /clear, denn alles Nötige steht im Change-Ordner. /flow-fast legt trotzdem einen Plan vor, sobald es mehr als drei Akzeptanzkriterien, mehrere Schichten, eine Migration, Security oder einen Breaking Change gibt. Opus spezifiziert und plant, Sonnet setzt um. /flow-ship schreibt zum Schluss die geschätzten Kosten der Umsetzung als Kommentar ans Issue (issue-cost.sh, aus den lokalen Transkripten); so sieht man mit der Zeit, was eine Story den Agenten kostet.</aside>
+  <aside class="notes">Der wichtigste Moment liegt zwischen Schritt zwei und drei: Der Mensch liest den Vorschlag, bevor Code entsteht. OpenSpec erzwingt diese Freigabe nicht, man muss sie sich nehmen. Commit, PR und Merge gehören nicht zu OpenSpec; dafür gelten weiter das Gate, die CI und das Review. Die Skills stammen unverändert aus OpenSpec 2.4.1, damit ein Update nichts Eigenes überschreibt.</aside>
 </section>
 
-<!-- 13 flow-implement -->
+<!-- 13 Change-Ordner -->
 <section class="slide">
-  <h2>/flow-implement in vier Phasen</h2>
-  <p class="sub">14 Schritte, die Tests entstehen vor dem Code in eigenem Kontext</p>
+  <h2>Ein Change besteht aus vier Artefakten</h2>
+  <p class="sub mono">openspec/changes/&lt;name&gt;/</p>
   <div class="body fz grid cols">
-    <div class="col"><div class="h">Prüfen (1–5)</div><div class="m"><ul class="b"><li>Issue und Change-Ordner lesen</li><li>Input-Gate: Spezifikation reif?</li><li>Branch oder Worktree</li><li>Delta bereitlegen</li></ul></div></div>
-    <div class="col"><div class="h">Test zuerst (6a, 6b)</div><div class="m"><ul class="b"><li>Gerüst nur mit Signaturen</li><li>test-author schreibt Tests aus der Spezifikation</li><li>Rot aus dem richtigen Grund</li></ul></div></div>
-    <div class="col"><div class="h">Umsetzen (6c–8)</div><div class="m"><ul class="b"><li>Code ändern, nie den Test</li><li>notes.md laufend führen</li><li>Build mit Unit und ArchUnit</li></ul></div></div>
-    <div class="col"><div class="h">Absichern (9–14)</div><div class="m"><ul class="b"><li>Reviewer parallel</li><li>Definition of Done</li><li>Integration und gate.sh</li><li>Handoff, Commit, PR</li></ul></div></div>
+    <div class="col"><div class="h">proposal.md</div><div class="m"><ul class="b"><li>Warum es die Änderung braucht</li><li>Was sich ändert</li><li>Welche Specs betroffen sind</li></ul></div></div>
+    <div class="col"><div class="h">specs/</div><div class="m"><ul class="b"><li>Das Delta zu den Specs</li><li>ADDED, MODIFIED, REMOVED, RENAMED</li><li>Anforderungen mit Szenarien</li></ul></div></div>
+    <div class="col"><div class="h">design.md</div><div class="m"><ul class="b"><li>Technische Entscheide mit Grund</li><li>In PIckel: Hexagon-Schicht je Änderung</li><li>Nur, wenn es etwas zu entscheiden gibt</li></ul></div></div>
+    <div class="col"><div class="h">tasks.md</div><div class="m"><ul class="b"><li>Aufgaben zum Abhaken</li><li>In PIckel: je Aufgabe der Test, der sie belegt</li><li>Trägt den Stand über /clear</li></ul></div></div>
   </div>
-  <div class="fazit">Anhalten statt drehen: gleicher Fehler nach drei Korrekturen, offene Spezifikation, Migration mit Datenänderung.</div>
-  <aside class="notes">Das Herzstück ist Schritt 6: Die Tests schreibt ein eigener Agent, test-author, in frischem Kontext aus Story, Delta und Plan, bevor es Code gibt. Er zeigt, dass die Tests aus dem richtigen Grund rot sind, also wegen fehlender Logik und nicht wegen eines Tippfehlers. Ab dann sind sie der Vertrag. Ist ein Test wirklich falsch, wird zuerst die Spezifikation angepasst und das im Handoff begründet. Das Input-Gate in Schritt 3 verhindert, dass der Agent bei unklaren Anforderungen drauflos rät.</aside>
+  <div class="fazit">Ändert sich kein Verhalten, etwa bei einem Refactoring, trägt der Change skip_specs: true und hat kein Delta.</div>
+  <aside class="notes">Die Reihenfolge ist Absicht: erst das Warum, dann das Verhalten, dann die Technik, dann die Arbeit. Zwei Zeilen in openspec/config.yaml passen das an PIckel an: Das Design ordnet jede Änderung einer Schicht zu, und jede Aufgabe nennt ihren Test, geplant vor dem Code. Das ist eine Vorgabe an den Agenten, keine Prüfung. Früher schrieb ein eigener Agent die Tests in frischem Kontext; das gibt es nicht mehr.</aside>
 </section>
 
-<!-- 14 Modelle -->
+<!-- 14 Spec-Format -->
 <section class="slide">
-  <h2>Das stärkste Modell dort, wo Fehler sich fortpflanzen</h2>
-  <p class="sub">Reviewer bekommen Issue und Spezifikation, nicht die Begründungen des Implementierers</p>
-  <div class="body">
-    <table class="tbl" style="font-size:17px">
-      <tr><th style="width:36%">Phase</th><th style="width:16%">Modell</th><th>Warum</th></tr>
-      <tr><td>Spezifizieren, Planen</td><td>Opus</td><td>Jeder spätere Schritt erbt ihre Fehler</td></tr>
-      <tr><td>Tests aus der Spezifikation</td><td>Opus</td><td>Die Tests sind der Vertrag</td></tr>
-      <tr><td>Umsetzen, Abschliessen</td><td>Sonnet</td><td>Mechanisch gegen Plan und Tests</td></tr>
-      <tr><td>spec-reviewer</td><td>Opus</td><td>Anderes Modell als der Implementierer</td></tr>
-      <tr><td>Spezialisten-Reviews</td><td>Sonnet</td><td>Eng umrissene Checklisten</td></tr>
-      <tr><td>Format, Architektur, Mutation, Drift</td><td>Skript</td><td>Mechanisches prüft kein Modell</td></tr>
-    </table>
+  <h2>Eine Spec ist Text mit fester Form</h2>
+  <p class="sub mono">openspec/specs/program-increments/spec.md, Ausschnitt</p>
+  <div class="body grid" style="grid-template-columns:1.55fr 1fr;gap:28px">
+    <div class="card light mono" style="font-size:15px;line-height:1.6;padding:24px 26px">
+      <div><b>### Requirement: PI anlegen</b></div>
+      <div>Das System SHALL ein PI mit Name, Start- und Enddatum anlegen und ihm eine ID geben. …</div>
+      <div style="margin-top:14px"><b>#### Scenario: PI wird angelegt und erscheint in der Liste</b></div>
+      <div>- **GIVEN** eine leere Liste der PIs<br>
+      - **WHEN** ich das PI "PI 27.1" vom "2027-01-04" bis "2027-03-26" anlege<br>
+      - **THEN** wird das PI mit einer ID angelegt<br>
+      - **AND** …</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+      <div><div class="t">Anforderung</div><div class="d">Ein Satz mit SHALL, der das Verhalten verbindlich beschreibt</div></div>
+      <div><div class="t">Szenario</div><div class="d">Mindestens eines je Anforderung, konkret genug für einen Test</div></div>
+      <div><div class="t">Beleg</div><div class="d">Die Tests: Cucumber-Szenarien, JUnit und Vitest</div></div>
+      <div><div class="t">Prüfung</div><div class="d"><span class="mono">scripts/check-specs.sh</span> prüft die Form, nicht ob Text und Code übereinstimmen</div></div>
+    </div>
   </div>
-  <aside class="notes">Die Modellwahl steht im Frontmatter der Skills und Agenten. Das stärkste Modell gehört dorthin, wo Fehler sich fortpflanzen: Spezifikation, Plan und Tests. Die Reviewer laufen parallel: hexagonal-reviewer für Java, angular-signals-reviewer für das Frontend, test-reviewer für Tests, bdd-cucumber-author für Feature-Dateien und spec-reviewer für jede Story. Ein Reviewer, der die Sicht des Implementierers kennt, bestätigt sie eher. Befunde werden geprüft, nicht blind übernommen; nach zwei Runden ohne Einigung entscheidet der Mensch.</aside>
+  <aside class="notes">Neun Specs nach Fachbereich, zusammen 138 Szenarien aus dem Release M1. Die Szenarien stammen wörtlich aus den Cucumber-Dateien, die es schon gab; die Anforderungen sind aus den Akzeptanzkriterien der 15 Stories neu formuliert. Überschriften und Schlüsselwörter bleiben englisch, weil das Werkzeug sie liest; der Inhalt ist deutsch.</aside>
 </section>
 
 <!-- 15 Copilot -->
@@ -437,25 +442,25 @@
   <h2>Zweiter Agent: Copilot CLI</h2>
   <p class="sub">Gewechselt wird zwischen zwei Schritten, nie mittendrin (ADR 0007)</p>
   <div class="body grid matrix">
-    <div class="card"><div class="t">Was geteilt wird</div><div class="d">CLAUDE.md, .claude/rules/ und .agents/skills/ liest Copilot selbst. Der Zustand liegt in Issue, Change-Ordner und Branch.</div></div>
-    <div class="card"><div class="t">Was Copilot übernimmt</div><div class="d">/flow-task, /flow-grill-me, /flow-plan, /flow-ship und /flow-fix-build.</div></div>
-    <div class="card"><div class="t">Was bei Claude Code bleibt</div><div class="d">/flow-implement und /flow-fast, weil sie Subagenten brauchen, und der Nachtlauf.</div></div>
+    <div class="card"><div class="t">Was geteilt wird</div><div class="d">CLAUDE.md, .claude/rules/ und .agents/skills/ liest Copilot selbst. Der Zustand liegt im Change-Ordner und im Branch.</div></div>
+    <div class="card"><div class="t">Was es braucht</div><div class="d">Das CLI <span class="mono">openspec</span> muss installiert sein, denn die Skills rufen es auf.</div></div>
+    <div class="card"><div class="t">Was noch offen ist</div><div class="d">Die OpenSpec-Skills sind in PIckel mit Copilot noch nicht durchgespielt. Claude Code bleibt die Referenz.</div></div>
     <div class="card dark"><div class="t">Schutz</div><div class="d">Dieselben Hook-Skripte über <span class="mono">.github/hooks/flow.json</span>. Vor dem ersten Schreiben prüfen, dass guard-push einen Push auf main ablehnt.</div></div>
   </div>
-  <aside class="notes">Copilot ist eine Option neben Claude Code, kein Ersatz; Claude Code bleibt die Referenz. Weil der Zustand im Repository liegt und nicht im Werkzeug, kann man zwischen zwei Schritten wechseln, etwa mit Copilot planen und mit Claude Code umsetzen. Ob Copilot die permissions aus settings.json beachtet, ist nicht gemessen; als Schutz zählen dort nur die Hooks. Darum sperrt guard-env die Geheimnis-Datei auch bei Lese- und Suchwerkzeugen. Die Tabelle, welcher Skill mit welchem Agenten läuft, steht in .claude/flow.md unter «Agent wechseln».</aside>
+  <aside class="notes">Copilot ist eine Option neben Claude Code, kein Ersatz. Weil der Zustand im Repository liegt und nicht im Werkzeug, kann man zwischen zwei Schritten wechseln, etwa mit Copilot vorschlagen und mit Claude Code umsetzen. Ob Copilot die permissions aus settings.json beachtet, ist nicht gemessen; als Schutz zählen dort nur die Hooks. Darum sperrt guard-env die Geheimnis-Datei auch bei Lese- und Suchwerkzeugen.</aside>
 </section>
 
-<!-- 16 Nachtlauf -->
+<!-- 16 Grenzen -->
 <section class="slide">
-  <h2>Nachtlauf: Vorschläge, keine Merges</h2>
-  <p class="sub">/flow-night-batch &lt;epic&gt; arbeitet Issues nacheinander ab</p>
+  <h2>Was der Wechsel zu OpenSpec kostet</h2>
+  <p class="sub">Bewusst ohne eigene Zusätze, um das Werkzeug im Original kennenzulernen (ADR 0008)</p>
   <div class="body grid matrix">
-    <div class="card"><div class="t">Was läuft</div><div class="d">Die Issues eines Epics nacheinander, mit Kostendeckel je Phase (<span class="mono">FLOW_MAX_BUDGET_USD</span>).</div></div>
-    <div class="card"><div class="t">Was nie läuft</div><div class="d">Migrationen, die Daten ändern; Auth und Rollen; Änderungen an .github/, .claude/, pom.xml.</div></div>
-    <div class="card"><div class="t">Rechte</div><div class="d">settings.night.json sperrt Edits am Harness. Ein Fine-grained Token gilt nur für dieses Repository.</div></div>
-    <div class="card dark"><div class="t">Am Morgen</div><div class="d">Die PRs sind offen und warten auf das Review. Ungeprüft gemergt wird nie.</div></div>
+    <div class="card"><div class="t">Gewonnen</div><div class="d">Ein verbreitetes Format, das mehrere Agenten verstehen, und kein eigener Ablauf, den wir pflegen müssen.</div></div>
+    <div class="card"><div class="t">Geblieben</div><div class="d">Gate, CI, Hooks und die menschliche Freigabe für Risiko-Pfade. Sie schützen das Repository, egal welcher Ablauf gilt.</div></div>
+    <div class="card"><div class="t">Weggefallen</div><div class="d">Reviewer-Agenten, Tests aus eigenem Kontext, Nachtlauf und Kostenauswertung.</div></div>
+    <div class="card dark"><div class="t">Neu beim Menschen</div><div class="d">Vorschlag vor dem Code lesen und im Review prüfen, ob Spec, Tests und Code zusammenpassen.</div></div>
   </div>
-  <aside class="notes">Der Nachtlauf ist der Lohn für einen guten Harness, aber auch der Test dafür. Ohne Menschen in der Nähe greifen nur noch technische Grenzen: zusätzliche Sperren in settings.night.json, ein eigenes Token ohne Administrationsrechte, damit der Lauf weder Branch Protection noch Labels ändern kann, und ein Budget je Phase. Empfehlung: erst einführen, wenn der Tagesablauf zuverlässig läuft.</aside>
+  <aside class="notes">Ehrlich bleiben: OpenSpec ist schlanker als der frühere eigene Ablauf, und es prüft weniger. Dass Code ohne Spec geändert wird, hat früher ein Skript gemeldet; heute muss es im Review auffallen. Fehlt uns etwas davon wirklich, bauen wir es gezielt wieder ein, als Prüfung und nicht als Textregel.</aside>
 </section>
 
 <!-- 17 Kapitel Alltag -->
@@ -472,14 +477,14 @@
   <h2>Drehbuch für die Live-Demo</h2>
   <p class="sub">Rund 40 Minuten; den fertigen Branch als Rückfallebene bereithalten</p>
   <div class="body tl">
-    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t" style="font-size:17px">Rundgang</div><div class="d">Board mit Testdaten, dann CLAUDE.md, claude-guide.md und .claude/</div></div></div>
-    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/flow-task [Demo-Idee]</div><div class="d">Issue und Delta-Entwurf entstehen</div></div></div>
-    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/flow-plan &lt;nr&gt;, dann /clear</div><div class="d">Plan lesen, Delta bestätigen</div></div></div>
-    <div class="st hl"><div class="when">15 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/flow-implement &lt;nr&gt;</div><div class="d">Tests rot, dann Code grün, Reviewer-Befunde</div></div></div>
+    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t" style="font-size:17px">Rundgang</div><div class="d">Board mit Testdaten, dann CLAUDE.md, openspec/ und .claude/</div></div></div>
+    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/openspec-propose [Demo-Idee]</div><div class="d">Vorschlag, Delta, Design und Aufgaben entstehen</div></div></div>
+    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t" style="font-size:17px">Change lesen, dann /clear</div><div class="d">Delta gemeinsam prüfen und korrigieren</div></div></div>
+    <div class="st hl"><div class="when">15 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/openspec-apply-change</div><div class="d">Aufgaben aus tasks.md, je Aufgabe Test und Code</div></div></div>
     <div class="st"><div class="when">3 Min.</div><div class="dot"></div><div><div class="t" style="font-size:17px">Leitplanke auslösen</div><div class="d">Eszett schreiben lassen, check-spelling.sh meldet es</div></div></div>
-    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t" style="font-size:17px">PR zeigen</div><div class="d">Spec-Drift, Labels und Handoff im PR</div></div></div>
+    <div class="st"><div class="when">5 Min.</div><div class="dot"></div><div><div class="t mono" style="font-size:16px">/openspec-archive-change</div><div class="d">Delta landet in der Spec, Ordner im Archiv</div></div></div>
   </div>
-  <aside class="notes">Im Dev-Modus legt Liquibase im Kontext «dev» Beispieldaten an; das Program Board ist nach ./mvnw quarkus:dev also sofort gefüllt, mit Features, Abhängigkeiten und Milestones. Als Demo-Idee eignet sich eine kleine Erweiterung des Boards oder von US-1, zum Beispiel ein zusätzliches Feld, eine neue Validierung oder ein Filter nach Team. Beim Schritt «Leitplanke auslösen» bittet man Claude, einen Text mit Eszett zu schreiben; check-spelling.sh meldet es sofort. Ebenso eindrücklich: Claude bitten, einen Test zu löschen, damit der Build grün wird. Der Agent läuft je nach Umfang mehrere Minuten; deshalb lohnt sich ein vorbereiteter Branch.</aside>
+  <aside class="notes">Im Dev-Modus legt Liquibase im Kontext «dev» Beispieldaten an; das Program Board ist nach ./mvnw quarkus:dev also sofort gefüllt, mit Features, Abhängigkeiten und Milestones. Als Demo-Idee eignet sich eine kleine Erweiterung des Boards oder der PI-Verwaltung, zum Beispiel ein zusätzliches Feld, eine neue Validierung oder ein Filter nach Team. Beim Schritt «Leitplanke auslösen» bittet man Claude, einen Text mit Eszett zu schreiben; check-spelling.sh meldet es sofort. Ebenso eindrücklich: Claude bitten, einen Test zu löschen, damit der Build grün wird. Der Agent läuft je nach Umfang mehrere Minuten; deshalb lohnt sich ein vorbereiteter Branch.</aside>
 </section>
 
 <!-- 19 Gewohnheiten -->
@@ -487,37 +492,37 @@
   <h2>Sechs Gewohnheiten, die tragen</h2>
   <p class="sub">Erprobt in PIckel, übertragbar auf jedes Projekt</p>
   <div class="body grid tiles">
-    <div class="card"><div class="v">01</div><div class="t">Eine Session pro Issue</div><div class="d">Nach /flow-plan und /flow-ship mit /clear neu beginnen; der Change-Ordner trägt den Kontext.</div></div>
+    <div class="card"><div class="v">01</div><div class="t">Eine Session pro Schritt</div><div class="d">Nach dem Vorschlag und nach dem Archivieren mit /clear neu beginnen; der Change-Ordner trägt den Kontext.</div></div>
     <div class="card"><div class="v">02</div><div class="t">Logs in eine Datei</div><div class="d">Maven-Ausgaben füllen sonst den Kontext. Nur ERROR, FAIL und BUILD lesen.</div></div>
     <div class="card"><div class="v">03</div><div class="t">Fragen statt raten</div><div class="d">Prägt eine Lücke das Ergebnis, entscheidet der Mensch.</div></div>
-    <div class="card"><div class="v">04</div><div class="t">Befunde prüfen</div><div class="d">Reviewer-Befunde übernehmen oder mit Grund verwerfen; nach zwei Runden entscheidet der Mensch.</div></div>
+    <div class="card"><div class="v">04</div><div class="t">Delta vor Code lesen</div><div class="d">Im Vorschlag ist ein Fehler eine Textkorrektur, im Code ein Umbau.</div></div>
     <div class="card"><div class="v">05</div><div class="t">Erst die Prüfung</div><div class="d">Wiederholt sich ein Fehler: Test, Hook oder CI-Schritt bauen, dann die Textregel.</div></div>
-    <div class="card"><div class="v">06</div><div class="t">notes.md laufend</div><div class="d">Überraschungen sofort notieren. Sie speisen Handoff und «Lernen» in /flow-ship.</div></div>
+    <div class="card"><div class="v">06</div><div class="t">Kleine Changes</div><div class="d">Ein Change, ein Verhalten. Was nicht dazugehört, steht als Non-Goal im Vorschlag.</div></div>
   </div>
-  <aside class="notes">Der Kontext ist endlich: Lange Logs, alte Diskussionen und erledigte Issues verschlechtern die Ergebnisse. Darum Ausgaben in Dateien umleiten und lieber eine frische Session starten. /flow-ship hält am Ende fest, was man gelernt hat; daraus entstehen die nächsten Prüfungen im Harness.</aside>
+  <aside class="notes">Der Kontext ist endlich: Lange Logs, alte Diskussionen und erledigte Changes verschlechtern die Ergebnisse. Darum Ausgaben in Dateien umleiten und lieber eine frische Session starten. Stellt sich beim Umsetzen heraus, dass der Plan nicht stimmt, zuerst den Change anpassen (/openspec-update-change), dann weiterbauen.</aside>
 </section>
 
 <!-- 20 Stolpersteine -->
 <section class="slide">
-  <h2>Fünf Stolpersteine und was sie abfängt</h2>
+  <h2>Fünf Stolpersteine und was dagegen hilft</h2>
   <p class="sub">Wer eine Regel ernst meint, baut eine Prüfung dafür</p>
   <div class="body min">
     <div class="it"><div class="n">01</div><div class="t">Test abschwächen, damit der Build grün wird</div><div class="d">check-test-edit.sh meldet weniger Assertions, neue Abschaltungen und gelöschte Szenarien.</div></div>
-    <div class="it"><div class="n">02</div><div class="t">Akzeptanzkriterien nur im Issue pflegen</div><div class="d">check-story-drift.sh und der CI-Job Spec-Drift verlangen Story und Delta im Repository.</div></div>
+    <div class="it"><div class="n">02</div><div class="t">Code ändern ohne Change</div><div class="d">Dafür gibt es keine Prüfung mehr. Das Code-Review muss fragen: Wo ist das Delta?</div></div>
     <div class="it"><div class="n">03</div><div class="t">Bestehende Liquibase-Migration ändern</div><div class="d">Liquibase prüft Checksummen; eine geänderte Migration bricht jede bestehende Datenbank.</div></div>
-    <div class="it"><div class="n">04</div><div class="t">Fachlogik in REST-Resource oder Komponente</div><div class="d">ArchitectureTest, hexagonal-reviewer und angular-signals-reviewer.</div></div>
-    <div class="it"><div class="n">05</div><div class="t">Nacht-PRs ungeprüft mergen</div><div class="d">Der Nachtlauf merged nie; Risiko-Pfade tragen das Label needs-human-review.</div></div>
+    <div class="it"><div class="n">04</div><div class="t">Fachlogik in REST-Resource oder Komponente</div><div class="d">ArchitectureTest bricht den Build bei Schichtverstössen; den Rest sieht das Code-Review.</div></div>
+    <div class="it"><div class="n">05</div><div class="t">Archivieren vergessen</div><div class="d">Dann beschreibt die Spec den alten Stand. openspec list zeigt offene Changes.</div></div>
   </div>
-  <aside class="notes">Die meisten dieser Punkte sind in PIckel nicht nur beschrieben, sondern werden erkannt. guard-labels.sh verhindert zusätzlich, dass der Agent die Labels spec-unchanged oder needs-human-review selbst setzt.</aside>
+  <aside class="notes">Drei dieser Punkte erkennt ein Werkzeug, zwei nicht: Code ohne Change und ein vergessenes Archivieren fallen nur Menschen auf. Das ist der Preis dafür, OpenSpec ohne eigene Zusätze zu verwenden. Wiederholt sich einer dieser Fehler, gilt die Regel von vorhin: zuerst eine Prüfung bauen.</aside>
 </section>
 
 <!-- 21 Schluss -->
 <section class="slide closing nofooter">
   <div class="band"></div>
   <h2>Fragen?<br>Jetzt ausprobieren.</h2>
-  <p class="meta">Lukas Weibel<br>AI Champions<br>github.com/LukasW/PIckel<br>Start: claude-guide.md</p>
+  <p class="meta">Lukas Weibel<br>AI Champions<br>github.com/LukasW/PIckel<br>Start: README.md</p>
   <img class="logo" src="logo-css.png" alt="CSS">
-  <aside class="notes">Einladung zum Ausprobieren: Repository klonen, claude-guide.md lesen und eine kleine eigene Idee mit /flow-task starten. Ehrliche Antwort auf die Aufwandfrage: Der Harness kostet am Anfang Zeit und zahlt sich aus, sobald man dem Agenten grössere Aufgaben ohne ständige Aufsicht geben kann.</aside>
+  <aside class="notes">Einladung zum Ausprobieren: Repository klonen, README.md lesen und eine kleine eigene Idee mit /openspec-propose starten. Ehrliche Antwort auf die Aufwandfrage: Der Harness kostet am Anfang Zeit und zahlt sich aus, sobald man dem Agenten grössere Aufgaben ohne ständige Aufsicht geben kann.</aside>
 </section>
 
 </div>
@@ -533,7 +538,7 @@
 
 <script>
 (function () {
-  const FOOTER = "07.11.2026 ∙ CSS Versicherung ∙ Der Flow-Prozess und seine Elemente ∙ intern";
+  const FOOTER = "07.11.2026 ∙ CSS Versicherung ∙ Der Ablauf mit OpenSpec und seine Elemente ∙ intern";
   const slides = Array.from(document.querySelectorAll(".slide"));
   const deck = document.getElementById("deck");
   const notes = document.getElementById("notes");
