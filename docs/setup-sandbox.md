@@ -2,7 +2,7 @@
 
 Diese Anleitung richtet eine lokale Sandbox ein, in der GitHub Copilot als Agent arbeitet. Du bedienst ihn wie gewohnt aus VS Code oder IntelliJ. Befehle, Build und Tests laufen in einer eigenen Linux-VM statt auf deinem Rechner.
 
-**Stand:** 20.12.2026, Ergebnis eines Prototyps auf einem Mac mit Apple Silicon (macOS 27.2.1) ohne Firmenproxy und ohne MDM. Die Schritte wurden einzeln ausgeführt, aber noch nicht am Stück auf einem frischen Rechner. Windows, Intel-Macs und Netze mit TLS-Inspektion sind nicht getestet.
+**Stand:** 20.12.2026, Ergebnis eines Prototyps auf einem Mac mit Apple Silicon (macOS 27.2.1) ohne Firmenproxy und ohne MDM. Die Schritte 3 bis 7 liefen mit VS Code auch am Stück durch, auf demselben Mac. Auf einem frischen Rechner ist die Anleitung noch nicht getestet, ebenso wenig IntelliJ und das Copilot CLI mit dem Befehl aus Schritt 3. Windows, Intel-Macs und Netze mit TLS-Inspektion sind nicht getestet.
 
 ## Überblick
 
@@ -13,7 +13,7 @@ Diese Anleitung richtet eine lokale Sandbox ein, in der GitHub Copilot als Agent
 
 Commits holst du mit `git fetch` aus der Sandbox, prüfst sie und pushst sie von deinem Rechner aus.
 
-Getestete Versionen: sbx 0.57.0, VS Code 1.151.0 mit Remote-SSH 0.128.0, IntelliJ IDEA 2026.2.0.1, Copilot-Plugin 1.19.2. `sbx env` und `sbx setup ssh` sind laut Docker experimentell und können sich ändern.
+Getestete Versionen: sbx 0.57.0, VS Code 1.151.0 mit Remote-SSH 0.128.0, IntelliJ IDEA 2026.2.0.1, Copilot-Plugin 1.19.2. `sbx setup ssh` ist laut Docker experimentell und kann sich ändern.
 
 ## 1. Voraussetzungen
 
@@ -49,29 +49,16 @@ Wähle nie `allow-all`, auch nicht zur Fehlersuche.
 
 ## 3. Sandbox erstellen
 
-Die Datei `sbxenv.yaml` liegt absichtlich **neben** dem Clone, damit der Agent sie nicht sieht. Wähle einen Pfad ohne Leerzeichen.
+Führe den Befehl in deinem normalen Clone aus. Dessen Pfad darf keine Leerzeichen enthalten. Den Namen legst du hier fest, er gilt danach für SSH, das Git-Remote und den Rechnernamen.
 
 ```bash
-mkdir -p ~/proto/app-env && cd ~/proto/app-env
-git clone https://github.com/LukasW/PIckel.git app
-
-cat > sbxenv.yaml <<'EOF'
-schemaVersion: "1"
-name: app-ide
-agent: copilot
-workspace:
-  path: ./app
-  clone: true
-sandboxOptions:
-  cpus: 4
-  memory: 8g
-  skills: "off"
-EOF
-
-sbx env plan ./sbxenv.yaml
-sbx env create ./sbxenv.yaml
+cd <pfad-zu-deinem-clone>
+sbx create copilot . --clone --name pickel-copilot --cpus 4 --memory 8g --skills off --static-mcp none
 sbx ls
+git remote -v
 ```
+
+`--clone` gibt dem Agenten eine eigene Kopie des Repos, deinen Clone kann er nur lesen. In deinem Clone kommt das Git-Remote `sandbox-pickel-copilot` dazu. Die Kopie startet auf dem Branch, der bei dir gerade ausgecheckt ist.
 
 **Hinterlege für diese Sandbox keine Secrets** (`sbx secret set github` oder `copilot`), auch nicht global. Der Proxy ersetzt sonst die Anmeldung der IDE durch das hinterlegte Token, und Copilot Chat kann sich nicht anmelden. Getestet mit einem fine-grained Token.
 
@@ -80,7 +67,7 @@ sbx ls
 Das Image enthält weder Java noch Node. Öffne eine Shell in der Sandbox:
 
 ```bash
-sbx exec -it app-ide bash -l
+sbx exec -it pickel-copilot bash -l
 ```
 
 Führe dort den folgenden Block aus. Schlägt ein Schritt fehl, etwa eine Prüfsumme, schliesst sich die Shell. Mach dann nicht weiter, sondern kläre zuerst die Ursache.
@@ -121,10 +108,10 @@ npm install -g @fission-ai/openspec@2.4.1
 sudo ln -sfn /opt/node/bin/openspec /usr/local/bin/openspec
 ```
 
-Danach in derselben Shell Projekt und Identität einrichten. Der Pfad ist in der Sandbox gleich wie auf deinem Rechner, ersetze `<benutzer>`:
+Danach in derselben Shell Projekt und Identität einrichten. Der Pfad ist in der Sandbox gleich wie auf deinem Rechner:
 
 ```bash
-cd /Users/<benutzer>/proto/app-env/app
+cd <pfad-zu-deinem-clone>
 git config user.name "<dein Name>"
 git config user.email "<deine E-Mail>"
 (cd src/main/webapp && npm ci)
@@ -133,6 +120,8 @@ copilot mcp disable github-mcp-server
 scripts/gate.sh --fast
 exit
 ```
+
+Meldet `copilot mcp disable github-mcp-server`, dass es den Server nicht gibt, ist das kein Fehler.
 
 `gate.sh --fast` muss grün sein (im Prototyp rund 2 Minuten). Die Werkzeuge bleiben beim Stoppen erhalten und gehen mit `sbx rm` verloren.
 
@@ -143,41 +132,41 @@ Beide IDEs verbinden sich über SSH. Ein SSH-Schlüssel ist nicht nötig, der Zu
 ```bash
 touch ~/.ssh/config && cp -p ~/.ssh/config ~/.ssh/config.bak-sbx
 sbx setup ssh
-ssh app-ide.sbx -- hostname
+ssh pickel-copilot.sbx -- hostname
 ```
 
-Erwartete Ausgabe: `app-ide`.
+Erwartete Ausgabe: `pickel-copilot`.
 
 ### Nur für IntelliJ: Host-Schlüssel an einem Pfad ohne Leerzeichen
 
 IntelliJ 2026.2 liest den von `sbx` eingetragenen Pfad (`Library/Application Support`) falsch und meldet `Could not verify ssh-ed25519 host key`. Lege den Schlüssel deshalb zusätzlich ab:
 
 ```bash
-key=$(sbx ssh known-hosts app-ide.sbx)
-printf '%s\n[app-ide.sbx]:0 %s\n' "$key" "$(echo "$key" | cut -d' ' -f2-)" > ~/.ssh/known_hosts_sbx
+key=$(sbx ssh known-hosts pickel-copilot.sbx)
+printf '%s\n[pickel-copilot.sbx]:0 %s\n' "$key" "$(echo "$key" | cut -d' ' -f2-)" > ~/.ssh/known_hosts_sbx
 chmod 600 ~/.ssh/known_hosts_sbx
 ```
 
 Füge diesen Block **ganz am Anfang** von `~/.ssh/config` ein, vor dem Block von `sbx`:
 
 ```text
-Host app-ide.sbx
+Host pickel-copilot.sbx
     UserKnownHostsFile ~/.ssh/known_hosts_sbx
 Host *
 
 ```
 
-Die Zeile `Host *` ist nötig. Ohne sie gelten die Einstellungen von `sbx` nur noch für `app-ide.sbx`. Starte IntelliJ danach neu. Schalte die Prüfung des Host-Schlüssels nie ab.
+Die Zeile `Host *` ist nötig. Ohne sie gelten die Einstellungen von `sbx` nur noch für `pickel-copilot.sbx`. Starte IntelliJ danach neu. Schalte die Prüfung des Host-Schlüssels nie ab.
 
 ## 6a. VS Code
 
 1. Öffne das Projekt in der Sandbox:
 
 ```bash
-code --new-window --remote ssh-remote+app-ide.sbx ~/proto/app-env/app
+code --new-window --remote ssh-remote+pickel-copilot.sbx <pfad-zu-deinem-clone>
 ```
 
-2. Warte, bis unten links `SSH: app-ide.sbx` steht. Der VS Code Server lädt sich beim ersten Mal selbst.
+2. Warte, bis unten links `SSH: pickel-copilot.sbx` steht. Der VS Code Server lädt sich beim ersten Mal selbst.
 3. Öffne Copilot Chat, melde dich bei Bedarf an und wähle **Agent**.
 
 Empfohlen, aber nicht getestet: `"remote.autoForwardPorts": false` setzen und Workspace Trust eingeschaltet lassen.
@@ -187,14 +176,14 @@ Empfohlen, aber nicht getestet: `"remote.autoForwardPorts": false` setzen und Wo
 Die JetBrains-Server sind in der Sandbox gesperrt. Du lädst Backend und Plugin darum auf deinem Rechner herunter und kopierst sie hinein. Die Backend-Version muss zu deinem IntelliJ passen, hier 2026.2.0.1.
 
 ```bash
-mkdir -p ~/proto/app-env/downloads && cd ~/proto/app-env/downloads
+mkdir -p ~/Downloads/pickel-sandbox && cd ~/Downloads/pickel-sandbox
 curl -fLO https://download.jetbrains.com/idea/idea-2026.2.0.1-aarch64.tar.gz
 curl -fsSL https://download.jetbrains.com/idea/idea-2026.2.0.1-aarch64.tar.gz.sha256 | shasum -a 256 -c -
 curl -fLO https://plugins.jetbrains.com/files/17718/1197898/github-copilot-intellij-1.19.2-261-linux-arm64.zip
 
-sbx cp idea-2026.2.0.1-aarch64.tar.gz app-ide:/tmp/idea.tar.gz
-sbx cp github-copilot-intellij-1.19.2-261-linux-arm64.zip app-ide:/tmp/copilot.zip
-sbx exec -it app-ide bash -l
+sbx cp idea-2026.2.0.1-aarch64.tar.gz pickel-copilot:/tmp/idea.tar.gz
+sbx cp github-copilot-intellij-1.19.2-261-linux-arm64.zip pickel-copilot:/tmp/copilot.zip
+sbx exec -it pickel-copilot bash -l
 ```
 
 In der Sandbox:
@@ -212,9 +201,9 @@ Das Backend ist rund 1,6 GB gross, das Plugin 148 MB. Nimm beim Plugin den Build
 
 Dann in IntelliJ:
 
-1. Öffne **Remote Development → SSH** und lege eine Verbindung an: Host `app-ide.sbx`, Port `22`, Benutzer `agent`, Authentication type **OpenSSH config and authentication agent**.
+1. Öffne **Remote Development → SSH** und lege eine Verbindung an: Host `pickel-copilot.sbx`, Port `22`, Benutzer `agent`, Authentication type **OpenSSH config and authentication agent**.
 2. Klicke auf **Check Connection and Continue**. Wähle das installierte Backend unter `/home/agent/idea-backend`, keinen Download.
-3. Gib als Projekt `/Users/<benutzer>/proto/app-env/app` an und starte.
+3. Gib als Projekt den Pfad deines Clones an und starte.
 4. Wähle unter **File → Project Structure → Project** das SDK **temurin-25** (Pfad `/usr/lib/jvm/temurin-25`).
 5. Öffne **View → Tool Windows → GitHub Copilot Chat**, melde dich an und wähle **Agent**. Ein Symbol in der Leiste ist nicht immer sichtbar.
 
@@ -226,12 +215,12 @@ Stelle im Copilot Chat (nicht im Terminal) diese Frage:
 Finde mit einem Terminal-Befehl heraus, wie der Rechner heisst, auf dem du läufst, und welches Betriebssystem er hat.
 ```
 
-Richtig ist `app-ide` und Linux. Nennt der Agent deinen Mac, ist das Fenster nicht mit der Sandbox verbunden.
+Richtig ist `pickel-copilot` und Linux. Nennt der Agent deinen Mac, ist das Fenster nicht mit der Sandbox verbunden.
 
 Prüfe auch die Netzwerksperre:
 
 ```bash
-ssh app-ide.sbx -- curl -sS -o /dev/null -w '%{http_code}' https://example.com
+ssh pickel-copilot.sbx -- curl -sS -o /dev/null -w '%{http_code}' https://example.com
 ```
 
 Erwartet ist `403`.
@@ -242,15 +231,15 @@ Erwartet ist `403`.
 2. Hole den Branch auf deinen Rechner und prüfe ihn. Die Sandbox muss dafür laufen:
 
 ```bash
-cd ~/proto/app-env/app
-git fetch sandbox-app-ide
-git diff main...sandbox-app-ide/feat/<id>
+cd <pfad-zu-deinem-clone>
+git fetch sandbox-pickel-copilot
+git diff main...sandbox-pickel-copilot/feat/<id>
 ```
 
 3. Übernimm ihn erst nach der Prüfung und pushe von deinem Rechner:
 
 ```bash
-git switch -c feat/<id> sandbox-app-ide/feat/<id>
+git switch -c feat/<id> sandbox-pickel-copilot/feat/<id>
 git push -u origin feat/<id>
 ```
 
@@ -261,9 +250,9 @@ Nützliche Befehle:
 | Zweck | Befehl |
 |---|---|
 | Zustand anzeigen | `sbx ls` |
-| Anhalten | `sbx stop app-ide` |
-| Shell öffnen, startet eine angehaltene Sandbox | `sbx exec -it app-ide bash -l` |
-| Gesperrte und erlaubte Zugriffe ansehen | `sbx policy log app-ide` |
+| Anhalten | `sbx stop pickel-copilot` |
+| Shell öffnen, startet eine angehaltene Sandbox | `sbx exec -it pickel-copilot bash -l` |
+| Gesperrte und erlaubte Zugriffe ansehen | `sbx policy log pickel-copilot` |
 | Einen Host prüfen | `sbx policy check network <host>:443` |
 
 ## 9. Was die Sandbox nicht schützt
@@ -281,18 +270,18 @@ Nützliche Befehle:
 | `Could not verify ssh-ed25519 host key` in IntelliJ | Schritt 5, Abschnitt IntelliJ. Danach IntelliJ neu starten |
 | `Unable to find JDK` in IntelliJ | SDK `temurin-25` wählen (Schritt 6b). Am Docker-Image nichts ändern |
 | 403 beim Installieren eines Plugins | Gewollt, der Marketplace ist gesperrt. Plugin wie in 6b hineinkopieren |
-| Copilot Chat meldet sich nicht an | Prüfen, ob Secrets gesetzt sind: `sbx secret ls` und `sbx secret ls --sandbox app-ide` |
+| Copilot Chat meldet sich nicht an | Prüfen, ob Secrets gesetzt sind: `sbx secret ls` und `sbx secret ls --sandbox pickel-copilot` |
 | `java` oder `node` nicht gefunden | Links aus Schritt 4 fehlen |
 | `Picked up JAVA_TOOL_OPTIONS` | Kein Fehler, das sind die Proxy-Einstellungen |
-| Build scheitert an einem Download | `sbx policy log app-ide` ansehen und den gesperrten Host melden. Nicht selbst breit freigeben |
+| Build scheitert an einem Download | `sbx policy log pickel-copilot` ansehen und den gesperrten Host melden. Nicht selbst breit freigeben |
 
 ## 11. Entfernen
 
 `sbx rm` löscht die Sandbox unwiderruflich, samt allen Commits, die du nicht geholt hast.
 
 ```bash
-cd ~/proto/app-env/app && git fetch sandbox-app-ide
-sbx rm app-ide
+cd <pfad-zu-deinem-clone> && git fetch sandbox-pickel-copilot
+sbx rm pickel-copilot
 sbx setup ssh remove
 rm ~/.ssh/known_hosts_sbx
 ```
@@ -301,11 +290,11 @@ Entferne danach den eigenen Block am Anfang von `~/.ssh/config`. `sbx setup ssh 
 
 ## Anhang: Copilot CLI statt IDE
 
-Für das Copilot CLI in der Sandbox gilt das Gegenteil von Schritt 3: Es braucht die Secrets `github` **und** `copilot`, beide vom **selben** Konto mit Copilot-Lizenz. Verwende dafür eine eigene Sandbox ohne IDE-Chat, hier `app` (anlegen mit `sbx env create --name app ./sbxenv.yaml`).
+Für das Copilot CLI in der Sandbox gilt das Gegenteil von Schritt 3: Es braucht die Secrets `github` **und** `copilot`, beide vom **selben** Konto mit Copilot-Lizenz. Verwende dafür eine eigene Sandbox ohne IDE-Chat, hier `pickel-copilot-cli` (anlegen wie in Schritt 3, aber mit `--name pickel-copilot-cli`).
 
 ```bash
-sbx secret set github --sandbox app
-sbx secret set copilot --sandbox app
+sbx secret set github --sandbox pickel-copilot-cli
+sbx secret set copilot --sandbox pickel-copilot-cli
 ```
 
 Gib das Token nur in der Eingabeaufforderung ein, nie als Parameter. Getestet mit einem fine-grained Token mit dem Recht «Copilot Requests». Beim Aufruf war im Prototyp die Angabe eines Modells nötig, zum Beispiel `copilot --model claude-opus-5.5`.

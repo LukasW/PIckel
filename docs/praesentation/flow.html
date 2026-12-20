@@ -484,7 +484,7 @@
         <li>Oberfläche der IDE, verbunden über SSH</li>
         <li>Git-Anmeldung und git push</li>
         <li>Dein Clone des Repositorys</li>
-        <li>sbxenv.yaml, absichtlich neben dem Clone, damit der Agent sie nicht sieht</li>
+        <li>Holen, prüfen und übernehmen der Commits</li>
       </ul>
     </div>
     <div class="card dark">
@@ -498,7 +498,7 @@
     </div>
   </div>
   <div class="fazit">Der Agent hat in der VM Root-Rechte. Die Grenze ist die VM, nicht sein Wohlverhalten.</div>
-  <aside class="notes">Für Entwicklerinnen und Entwickler ändert sich an der Bedienung wenig: Copilot Chat läuft im gewohnten Fenster, nur steht unten links SSH: app-ide.sbx. Befehle, Build und Tests laufen in der VM. Prüfen kann man das mit einer Frage im Chat: Wie heisst der Rechner, auf dem du läufst? Richtig ist app-ide und Linux.</aside>
+  <aside class="notes">Für Entwicklerinnen und Entwickler ändert sich an der Bedienung wenig: Copilot Chat läuft im gewohnten Fenster, nur steht unten links SSH: pickel-copilot.sbx. Befehle, Build und Tests laufen in der VM. Prüfen kann man das mit einer Frage im Chat: Wie heisst der Rechner, auf dem du läufst? Richtig ist pickel-copilot und Linux.</aside>
 </section>
 
 <!-- 19 Schutz -->
@@ -511,7 +511,7 @@
       <tr><td class="mono">policy init balanced</td><td>Nur Hosts aus der Liste von Docker sind erreichbar, der Rest antwortet mit 403</td></tr>
       <tr><td class="mono">ssh.agentForwardingEnabled false</td><td>Deine SSH-Schlüssel sind in der Sandbox nicht nutzbar</td></tr>
       <tr><td class="mono">browser.enabled false</td><td>Prozesse in der Sandbox öffnen keine Links in deinem Browser</td></tr>
-      <tr><td class="mono">clone: true</td><td>Der Agent ändert seinen eigenen Clone, nicht deinen</td></tr>
+      <tr><td class="mono">sbx create … --clone</td><td>Der Agent ändert seinen eigenen Clone, nicht deinen</td></tr>
       <tr><td>Keine Secrets hinterlegt</td><td>Copilot verwendet die Anmeldung der IDE; ein hinterlegtes Token würde sie ersetzen</td></tr>
       <tr><td class="mono">AGENTS.md</td><td>Eigener Branch, nicht pushen, CI-Workflows und Build-Wrapper nicht ändern</td></tr>
     </table>
@@ -526,9 +526,9 @@
   <div class="body grid flow">
     <div class="card dark"><div class="t">Arbeiten</div><div class="d">Der Agent liest den Change unter openspec/changes/, arbeitet auf feat/&lt;id&gt; und committet in der Sandbox</div></div>
     <div class="arrow">→</div>
-    <div class="card"><div class="t">Holen</div><div class="d"><span class="mono" style="font-size:15px">git fetch sandbox-app-ide</span><br>Die Sandbox muss dafür laufen</div></div>
+    <div class="card"><div class="t">Holen</div><div class="d"><span class="mono" style="font-size:15px">git fetch sandbox-pickel-copilot</span><br>Die Sandbox muss dafür laufen</div></div>
     <div class="arrow">→</div>
-    <div class="card"><div class="t">Prüfen</div><div class="d"><span class="mono" style="font-size:15px">git diff main...sandbox-app-ide/feat/&lt;id&gt;</span><br>Zuerst alles, was auf deinem Rechner oder in der CI ausgeführt wird</div></div>
+    <div class="card"><div class="t">Prüfen</div><div class="d"><span class="mono" style="font-size:15px">git diff main...sandbox-pickel-copilot/feat/&lt;id&gt;</span><br>Zuerst alles, was auf deinem Rechner oder in der CI ausgeführt wird</div></div>
     <div class="arrow">→</div>
     <div class="card"><div class="t">Pushen</div><div class="d">Branch übernehmen, pushen, PR eröffnen. Ab hier gelten CI und Review wie immer</div></div>
   </div>
@@ -552,12 +552,12 @@
 <!-- 22 Stand Sandbox -->
 <section class="slide">
   <h2>Stand: Prototyp, noch kein Standard</h2>
-  <p class="sub">Anleitung: docs/setup-sandbox.md auf dem Branch proto/sbx</p>
+  <p class="sub">Anleitung: docs/setup-sandbox.md</p>
   <div class="body grid matrix">
     <div class="card"><div class="t">Erprobt</div><div class="d">Mac mit Apple Silicon, VS Code und IntelliJ mit Copilot als Agent. <span class="mono">scripts/gate.sh --fast</span> läuft in der Sandbox in rund 2 Minuten.</div></div>
     <div class="card"><div class="t">Nicht getestet</div><div class="d">Windows, Intel-Macs, Firmenproxy, MDM und Netze mit TLS-Inspektion. Die Anleitung lief noch nie am Stück auf einem frischen Rechner.</div></div>
-    <div class="card"><div class="t">Noch offen</div><div class="d">OpenSpec in der Sandbox: Das CLI steht in der Anleitung, Installation und Ablauf mit Copilot sind noch nicht durchgespielt.</div></div>
-    <div class="card dark"><div class="t">Vorsicht bei Updates</div><div class="d"><span class="mono">sbx env</span> und <span class="mono">sbx setup ssh</span> sind laut Docker experimentell und können sich ändern.</div></div>
+    <div class="card"><div class="t">Noch offen</div><div class="d">OpenSpec in der Sandbox: Das CLI ist installiert, der Ablauf mit Copilot ist noch nicht durchgespielt.</div></div>
+    <div class="card dark"><div class="t">Vorsicht bei Updates</div><div class="d"><span class="mono">sbx setup ssh</span> ist laut Docker experimentell und kann sich ändern.</div></div>
   </div>
   <aside class="notes">Offen sagen, wo wir stehen: Der Prototyp zeigt, dass es geht, nicht dass es überall geht. Für den Einsatz bei uns fehlt vor allem der Test mit Firmenproxy und verwalteten Geräten. Wer es ausprobiert, meldet bitte zurück, wo die Anleitung klemmt.</aside>
 </section>
