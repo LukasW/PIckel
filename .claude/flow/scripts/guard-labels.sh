@@ -16,7 +16,7 @@ cmd=$(flow_tool_command "$payload") \
   || flow_deny "guard-labels: Kein Befehl in der Eingabe erkannt; ohne Befehl lässt der Wächter nichts durch (ADR 0007)."
 
 if printf '%s' "$cmd" | grep -q 'spec-unchanged'; then
-  flow_deny "guard-labels: Das Label spec-unchanged übersteuert das Spec-Drift-Gate und setzt nur ein Mensch. Drift beheben (Delta einpflegen, Feature nachziehen, «Delta: keines — <Grund>» im plan.md) oder den Nutzer fragen."
+  flow_deny "guard-labels: Das Label spec-unchanged übersteuert das Spec-Drift-Gate und setzt nur ein Mensch. Den Befund beheben oder den Nutzer fragen."
 fi
 deny_review() {
   flow_deny "guard-labels: needs-human-review entfernt nur ein Mensch nach dem Review des Risiko-Pfads ($1)."

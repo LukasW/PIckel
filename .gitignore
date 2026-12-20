@@ -33,5 +33,5 @@ release.properties
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
 
-# Worktrees — nur lokal (Pläne liegen versioniert unter spec/changes/)
+# Worktrees — nur lokal (Pläne liegen versioniert unter openspec/changes/)
 .trees/

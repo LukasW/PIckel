@@ -51,5 +51,5 @@ java -jar target/quarkus-app/quarkus-run.jar
 
 ## Mit Claude Code arbeiten
 
-Siehe [`CLAUDE.md`](CLAUDE.md) (Architektur, Konventionen) und [`claude-guide.md`](claude-guide.md) (Ablauf mit
-den Skills `/flow-*`, Reviewer, Hooks).
+Siehe [`CLAUDE.md`](CLAUDE.md) (Architektur, Konventionen, Ablauf mit OpenSpec). Das CLI einmal installieren, mit der
+Node-Version aus `.nvmrc`: `npm install -g @fission-ai/openspec@2.4.1`.

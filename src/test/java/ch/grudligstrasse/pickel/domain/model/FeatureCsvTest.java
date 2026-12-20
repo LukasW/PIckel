@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-// US-11: Spezifikation spec/changes/11-csv-import/delta.md (AK 1–3 und 5, Entscheide «Format», «Regeln», «Grösse»).
+// Spezifikation: openspec/specs/feature-import/spec.md
 class FeatureCsvTest {
 
     private static final UUID PI = UUID.randomUUID();
