@@ -234,9 +234,10 @@
   <div class="body agenda" style="top:150px">
     <div class="row"><span class="n">01</span><div><div class="t">Elemente</div><div class="d">Bausteine, Kontext, Hooks und Leitplanken, Testpyramide</div></div><span class="p">S. 03</span></div>
     <div class="row"><span class="n">02</span><div><div class="t">Ablauf</div><div class="d">Vier Commands, Change-Ordner, Spec-Format, Copilot, Grenzen</div></div><span class="p">S. 11</span></div>
-    <div class="row"><span class="n">03</span><div><div class="t">Im Alltag</div><div class="d">Demo, Gewohnheiten, Stolpersteine</div></div><span class="p">S. 17</span></div>
+    <div class="row"><span class="n">03</span><div><div class="t">Sandboxing</div><div class="d">Aufteilung, Abschottung, Arbeitsweise, Grenzen, Stand</div></div><span class="p">S. 17</span></div>
+    <div class="row"><span class="n">04</span><div><div class="t">Im Alltag</div><div class="d">Demo, Gewohnheiten, Stolpersteine</div></div><span class="p">S. 23</span></div>
   </div>
-  <aside class="notes">Teil 1 zeigt, aus welchen Elementen der Harness besteht. Teil 2 den Ablauf von der Idee bis zum archivierten Change. Teil 3, wie man das vorführt und worauf man im Alltag achtet.</aside>
+  <aside class="notes">Teil 1 zeigt, aus welchen Elementen der Harness besteht. Teil 2 den Ablauf von der Idee bis zum archivierten Change. Teil 3, wie der Agent isoliert in einer Sandbox läuft. Teil 4, wie man das vorführt und worauf man im Alltag achtet.</aside>
 </section>
 
 <!-- 3 Kapitel Elemente -->
@@ -463,16 +464,114 @@
   <aside class="notes">Ehrlich bleiben: OpenSpec ist schlanker als der frühere eigene Ablauf, und es prüft weniger. Dass Code ohne Spec geändert wird, hat früher ein Skript gemeldet; heute muss es im Review auffallen. Fehlt uns etwas davon wirklich, bauen wir es gezielt wieder ein, als Prüfung und nicht als Textregel.</aside>
 </section>
 
-<!-- 17 Kapitel Alltag -->
-<section class="slide chapter green">
+<!-- 17 Kapitel Sandboxing -->
+<section class="slide chapter mid">
   <div class="band"></div>
   <div class="no">03</div>
+  <h2>Sandboxing</h2>
+  <p class="sub">Der Agent arbeitet in einer eigenen VM, der Mensch prüft und pusht</p>
+  <aside class="notes">Hooks und Rechte sagen dem Agenten, was er nicht darf. Die Sandbox begrenzt, was er überhaupt erreicht. Grundlage ist ein Prototyp mit Docker Sandboxes (sbx) und GitHub Copilot; die Anleitung steht in docs/setup-sandbox.md.</aside>
+</section>
+
+<!-- 18 Aufteilung -->
+<section class="slide">
+  <h2>Die IDE bleibt hier, der Agent zieht um</h2>
+  <p class="sub">Docker Sandbox (sbx): eine Linux-VM je Sandbox, bedient aus VS Code oder IntelliJ</p>
+  <div class="body fz grid duo">
+    <div class="card light">
+      <div class="t" style="font-size:22px;margin-bottom:10px">Auf deinem Rechner</div>
+      <ul class="b">
+        <li>Oberfläche der IDE, verbunden über SSH</li>
+        <li>Git-Anmeldung und git push</li>
+        <li>Dein Clone des Repositorys</li>
+        <li>sbxenv.yaml, absichtlich neben dem Clone, damit der Agent sie nicht sieht</li>
+      </ul>
+    </div>
+    <div class="card dark">
+      <div class="t" style="font-size:22px;margin-bottom:10px">In der Sandbox</div>
+      <ul class="b">
+        <li>Copilot-Agent und Terminal</li>
+        <li>Java, Node, Build, Tests und Docker</li>
+        <li>Ein eigener Clone; dein Repository ist dort nur lesbar</li>
+        <li>4 CPUs und 8 GB RAM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fazit">Der Agent hat in der VM Root-Rechte. Die Grenze ist die VM, nicht sein Wohlverhalten.</div>
+  <aside class="notes">Für Entwicklerinnen und Entwickler ändert sich an der Bedienung wenig: Copilot Chat läuft im gewohnten Fenster, nur steht unten links SSH: app-ide.sbx. Befehle, Build und Tests laufen in der VM. Prüfen kann man das mit einer Frage im Chat: Wie heisst der Rechner, auf dem du läufst? Richtig ist app-ide und Linux.</aside>
+</section>
+
+<!-- 19 Schutz -->
+<section class="slide">
+  <h2>Was die Sandbox abschottet</h2>
+  <p class="sub">Die Einstellungen von sbx gelten für alle Sandboxes auf dem Rechner</p>
+  <div class="body">
+    <table class="tbl">
+      <tr><th style="width:40%">Massnahme</th><th>Wirkung</th></tr>
+      <tr><td class="mono">policy init balanced</td><td>Nur Hosts aus der Liste von Docker sind erreichbar, der Rest antwortet mit 403</td></tr>
+      <tr><td class="mono">ssh.agentForwardingEnabled false</td><td>Deine SSH-Schlüssel sind in der Sandbox nicht nutzbar</td></tr>
+      <tr><td class="mono">browser.enabled false</td><td>Prozesse in der Sandbox öffnen keine Links in deinem Browser</td></tr>
+      <tr><td class="mono">clone: true</td><td>Der Agent ändert seinen eigenen Clone, nicht deinen</td></tr>
+      <tr><td>Keine Secrets hinterlegt</td><td>Copilot verwendet die Anmeldung der IDE; ein hinterlegtes Token würde sie ersetzen</td></tr>
+      <tr><td class="mono">AGENTS.md</td><td>Eigener Branch, nicht pushen, CI-Workflows und Build-Wrapper nicht ändern</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Die ersten fünf Zeilen sind technische Grenzen, die letzte ist eine Textregel. Darum prüft man beim Übernehmen der Commits trotzdem, ob sich der Agent daran gehalten hat. allow-all als Netzwerkregel ist tabu, auch zur Fehlersuche: Scheitert ein Download, zeigt sbx policy log, welcher Host gesperrt ist.</aside>
+</section>
+
+<!-- 20 Arbeitsweise -->
+<section class="slide">
+  <h2>Zuerst prüfen, dann pushen</h2>
+  <p class="sub">Gepusht wird nur vom eigenen Rechner</p>
+  <div class="body grid flow">
+    <div class="card dark"><div class="t">Arbeiten</div><div class="d">Der Agent liest den Change unter openspec/changes/, arbeitet auf feat/&lt;id&gt; und committet in der Sandbox</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><div class="t">Holen</div><div class="d"><span class="mono" style="font-size:15px">git fetch sandbox-app-ide</span><br>Die Sandbox muss dafür laufen</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><div class="t">Prüfen</div><div class="d"><span class="mono" style="font-size:15px">git diff main...sandbox-app-ide/feat/&lt;id&gt;</span><br>Zuerst alles, was auf deinem Rechner oder in der CI ausgeführt wird</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><div class="t">Pushen</div><div class="d">Branch übernehmen, pushen, PR eröffnen. Ab hier gelten CI und Review wie immer</div></div>
+  </div>
+  <aside class="notes">Der heikle Moment ist das Übernehmen: Was man auf dem eigenen Rechner auscheckt und startet, läuft ausserhalb der Sandbox. Besonders genau anschauen: Build-Skripte, package.json, pom.xml, .github/workflows, .vscode und .idea. OpenSpec passt gut dazu, weil der Auftrag als Change im Repository liegt und so mit in die Sandbox kommt.</aside>
+</section>
+
+<!-- 21 Grenzen der Sandbox -->
+<section class="slide">
+  <h2>Was die Sandbox nicht schützt</h2>
+  <p class="sub">Sie schützt den Rechner, nicht automatisch die Daten darin</p>
+  <div class="body min">
+    <div class="it"><div class="n">01</div><div class="t">Das Copilot-Token liegt in der Sandbox</div><div class="d">Jeder Prozess in der VM kann es lesen. IntelliJ speichert es im Klartext.</div></div>
+    <div class="it"><div class="n">02</div><div class="t">Daten können abfliessen</div><div class="d">Balanced erlaubt breite Muster wie **.amazonaws.com. Keine Kunden- oder Produktionsdaten hineinlegen.</div></div>
+    <div class="it"><div class="n">03</div><div class="t">Erweiterungen lassen sich unterschieben</div><div class="d">VS Code aktivierte im Test eine neu abgelegte Erweiterung ohne Rückfrage.</div></div>
+    <div class="it"><div class="n">04</div><div class="t">MCP bleibt in IntelliJ aktiv</div><div class="d">Das Copilot-Plugin startet den GitHub-MCP-Server trotz Abschaltung. Unerwartete Aufrufe ablehnen.</div></div>
+    <div class="it"><div class="n">05</div><div class="t">Der Code danach</div><div class="d">Was du übernimmst und startest, läuft wieder auf deinem Rechner. Darum zuerst prüfen.</div></div>
+  </div>
+  <aside class="notes">Diese Folie nicht überspringen. Eine Sandbox gibt schnell ein falsches Gefühl von Sicherheit. Die Punkte eins bis vier stammen aus dem Prototyp und stehen in docs/setup-sandbox.md, Abschnitt 9.</aside>
+</section>
+
+<!-- 22 Stand Sandbox -->
+<section class="slide">
+  <h2>Stand: Prototyp, noch kein Standard</h2>
+  <p class="sub">Anleitung: docs/setup-sandbox.md auf dem Branch proto/sbx</p>
+  <div class="body grid matrix">
+    <div class="card"><div class="t">Erprobt</div><div class="d">Mac mit Apple Silicon, VS Code und IntelliJ mit Copilot als Agent. <span class="mono">scripts/gate.sh --fast</span> läuft in der Sandbox in rund 2 Minuten.</div></div>
+    <div class="card"><div class="t">Nicht getestet</div><div class="d">Windows, Intel-Macs, Firmenproxy, MDM und Netze mit TLS-Inspektion. Die Anleitung lief noch nie am Stück auf einem frischen Rechner.</div></div>
+    <div class="card"><div class="t">Noch offen</div><div class="d">OpenSpec in der Sandbox: Das CLI steht in der Anleitung, Installation und Ablauf mit Copilot sind noch nicht durchgespielt.</div></div>
+    <div class="card dark"><div class="t">Vorsicht bei Updates</div><div class="d"><span class="mono">sbx env</span> und <span class="mono">sbx setup ssh</span> sind laut Docker experimentell und können sich ändern.</div></div>
+  </div>
+  <aside class="notes">Offen sagen, wo wir stehen: Der Prototyp zeigt, dass es geht, nicht dass es überall geht. Für den Einsatz bei uns fehlt vor allem der Test mit Firmenproxy und verwalteten Geräten. Wer es ausprobiert, meldet bitte zurück, wo die Anleitung klemmt.</aside>
+</section>
+
+<!-- 23 Kapitel Alltag -->
+<section class="slide chapter green">
+  <div class="band"></div>
+  <div class="no">04</div>
   <h2>Im Alltag</h2>
   <p class="sub" style="color:#E6F5EF">Live-Demo, Gewohnheiten und Stolpersteine</p>
   <aside class="notes">Zum Schluss, wie der Ablauf in der Praxis aussieht und worauf man achten muss.</aside>
 </section>
 
-<!-- 18 Demo -->
+<!-- 24 Demo -->
 <section class="slide">
   <h2>Drehbuch für die Live-Demo</h2>
   <p class="sub">Rund 40 Minuten; den fertigen Branch als Rückfallebene bereithalten</p>
@@ -487,7 +586,7 @@
   <aside class="notes">Im Dev-Modus legt Liquibase im Kontext «dev» Beispieldaten an; das Program Board ist nach ./mvnw quarkus:dev also sofort gefüllt, mit Features, Abhängigkeiten und Milestones. Als Demo-Idee eignet sich eine kleine Erweiterung des Boards oder der PI-Verwaltung, zum Beispiel ein zusätzliches Feld, eine neue Validierung oder ein Filter nach Team. Beim Schritt «Leitplanke auslösen» bittet man Claude, einen Text mit Eszett zu schreiben; check-spelling.sh meldet es sofort. Ebenso eindrücklich: Claude bitten, einen Test zu löschen, damit der Build grün wird. Der Agent läuft je nach Umfang mehrere Minuten; deshalb lohnt sich ein vorbereiteter Branch.</aside>
 </section>
 
-<!-- 19 Gewohnheiten -->
+<!-- 25 Gewohnheiten -->
 <section class="slide">
   <h2>Sechs Gewohnheiten, die tragen</h2>
   <p class="sub">Erprobt in PIckel, übertragbar auf jedes Projekt</p>
@@ -502,7 +601,7 @@
   <aside class="notes">Der Kontext ist endlich: Lange Logs, alte Diskussionen und erledigte Changes verschlechtern die Ergebnisse. Darum Ausgaben in Dateien umleiten und lieber eine frische Session starten. Stellt sich beim Umsetzen heraus, dass der Plan nicht stimmt, zuerst den Change anpassen (/openspec-update-change), dann weiterbauen.</aside>
 </section>
 
-<!-- 20 Stolpersteine -->
+<!-- 26 Stolpersteine -->
 <section class="slide">
   <h2>Fünf Stolpersteine und was dagegen hilft</h2>
   <p class="sub">Wer eine Regel ernst meint, baut eine Prüfung dafür</p>
@@ -516,7 +615,7 @@
   <aside class="notes">Drei dieser Punkte erkennt ein Werkzeug, zwei nicht: Code ohne Change und ein vergessenes Archivieren fallen nur Menschen auf. Das ist der Preis dafür, OpenSpec ohne eigene Zusätze zu verwenden. Wiederholt sich einer dieser Fehler, gilt die Regel von vorhin: zuerst eine Prüfung bauen.</aside>
 </section>
 
-<!-- 21 Schluss -->
+<!-- 27 Schluss -->
 <section class="slide closing nofooter">
   <div class="band"></div>
   <h2>Fragen?<br>Jetzt ausprobieren.</h2>

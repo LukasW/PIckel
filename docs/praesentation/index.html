@@ -234,8 +234,8 @@
   <div class="body agenda" style="top:150px">
     <div class="row"><span class="n">01</span><div><div class="t">Wie ich die Zukunft sehe</div><div class="d">Spec Driven, Dark Factory mit Human in the Loop</div></div><span class="p">S. 03</span></div>
     <div class="row"><span class="n">02</span><div><div class="t">Schritt 1: Spec Driven</div><div class="d">Spezifikation im Repository, OpenSpec, Change-Ordner</div></div><span class="p">S. 04</span></div>
-    <div class="row"><span class="n">03</span><div><div class="t">Zum Üben</div><div class="d">Eigenes Harness, PIckel als Möglichkeit, Einrichtung</div></div><span class="p">S. 10</span></div>
-    <div class="row"><span class="n">04</span><div><div class="t">AI Champions</div><div class="d">Eure Rolle, Abgrenzung zur AI Factory</div></div><span class="p">S. 16</span></div>
+    <div class="row"><span class="n">03</span><div><div class="t">Zum Üben</div><div class="d">Eigenes Harness, PIckel als Möglichkeit, Einrichtung, Sandbox</div></div><span class="p">S. 10</span></div>
+    <div class="row"><span class="n">04</span><div><div class="t">AI Champions</div><div class="d">Eure Rolle, Abgrenzung zur AI Factory</div></div><span class="p">S. 17</span></div>
   </div>
   <aside class="notes">Erst meine Sicht auf die Zukunft, dann der erste Schritt dorthin. Danach, wie ihr selbst üben könnt, und zum Schluss eure Rolle als Champions. Wie der Ablauf mit OpenSpec im Detail funktioniert, zeigt eine separate Präsentation.</aside>
 </section>
@@ -512,7 +512,29 @@
   <aside class="notes">Erst mit core.hooksPath läuft der pre-commit-Hook mit Gitleaks, Prettier und Spotless. Die Claude-Hooks brauchen jq und halten ohne es an, statt still durchzulassen. Node kommt aus .nvmrc, npm in Version 11. Das OpenSpec-CLI mit dieser Node-Version installieren, denn die Skills rufen es auf. Die App läuft danach auf localhost:8080, Swagger UI unter /q/swagger-ui. Vor jedem Push läuft scripts/gate.sh ohne Flag.</aside>
 </section>
 
-<!-- 16 Kapitel Champions -->
+<!-- 16 Sandbox -->
+<section class="slide">
+  <h2>Sicherer üben: der Agent in der Sandbox</h2>
+  <p class="sub">Prototyp mit Docker Sandboxes und GitHub Copilot, Anleitung in docs/setup-sandbox.md</p>
+  <div class="body fz grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" style="padding:26px 28px">
+      <div class="t" style="font-size:22px">Eigene VM</div>
+      <div class="d" style="font-size:19px">Agent, Build und Tests laufen in einer Linux-VM. Du bedienst ihn wie gewohnt aus VS Code oder IntelliJ.</div>
+    </div>
+    <div class="card" style="padding:26px 28px">
+      <div class="t" style="font-size:22px">Begrenzter Zugriff</div>
+      <div class="d" style="font-size:19px">Das Netz ist auf eine Liste von Hosts beschränkt, deine SSH-Schlüssel bleiben draussen, dein Repository ist nur lesbar.</div>
+    </div>
+    <div class="card" style="padding:26px 28px">
+      <div class="t" style="font-size:22px">Mensch am Ausgang</div>
+      <div class="d" style="font-size:19px">Der Agent committet, pusht aber nicht. Du holst die Commits, prüfst sie und pushst selbst.</div>
+    </div>
+  </div>
+  <div class="fazit">Trotzdem gilt: keine Kundendaten, Produktionsdaten oder Passwörter in die Sandbox.</div>
+  <aside class="notes">Die Sandbox ist ein Baustein Richtung Dark Factory: Je weniger jemand danebensitzt, desto wichtiger ist eine technische Grenze. Der Stand ist ein Prototyp auf einem Mac mit Apple Silicon; Windows, Firmenproxy und verwaltete Geräte sind nicht getestet. Aufteilung, Abschottung und Grenzen im Detail zeigt das Kapitel «Sandboxing» in der Vertiefung.</aside>
+</section>
+
+<!-- 17 Kapitel Champions -->
 <section class="slide chapter green">
   <div class="band"></div>
   <div class="no">04</div>
@@ -521,7 +543,7 @@
   <aside class="notes">Zum Schluss: Was erwarte ich von euch als Champions, und wie grenzt sich das von der AI Factory ab?</aside>
 </section>
 
-<!-- 17 Champions -->
+<!-- 18 Champions -->
 <section class="slide">
   <h2>Wie ich die Champions sehe</h2>
   <p class="sub">Eure Rolle zwischen den Teams und dem neuen Prozess</p>
@@ -534,7 +556,7 @@
   <aside class="notes">Ihr seid nicht Zuschauer, sondern das Bindeglied. Erstens bringt ihr das Wissen in eure Teams. Zweitens treibt ihr den neuen Prozess dort voran, auch gegen den ersten Widerstand, denn am Anfang kostet ein Harness Zeit. Drittens kommt von euch der Input: Was in den Teams nicht funktioniert, fliesst zurück in den Prozess, und ihr helft aktiv mit, ihn zu verbessern.</aside>
 </section>
 
-<!-- 18 AI Factory -->
+<!-- 19 AI Factory -->
 <section class="slide">
   <h2>Abgrenzung zur AI Factory</h2>
   <p class="sub">Zwei Wege zum selben Ziel</p>
@@ -558,7 +580,7 @@
   <aside class="notes">Die AI Factory und die Champions ergänzen sich. Die AI Factory schafft die Grundlage: Sie baut die Infrastruktur auf und zeigt an ersten Applikationen, dass der neue Prozess von Anfang bis Ende trägt. Die Champions arbeiten in den bestehenden Teams und an bestehenden Systemen. Dort entscheidet sich, ob der Prozess in der Breite ankommt.</aside>
 </section>
 
-<!-- 19 Schluss -->
+<!-- 20 Schluss -->
 <section class="slide closing nofooter">
   <div class="band"></div>
   <h2>Fragen?<br>Jetzt ausprobieren.</h2>
